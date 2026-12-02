@@ -175,6 +175,89 @@ app.get('/api/resumo', auth, (req, res) => {
   });
 });
 
+// ---------- BATE-PAPO ENTRE CLIENTES ----------
+// Tudo em memória (some quando o servidor reinicia). Cada nome de usuário pertence a um "token"
+// guardado no aparelho de quem criou, assim ninguém consegue usar o nome de outra pessoa.
+const chatUsers = new Map();   // nome minúsculo -> { nome, token, ultimo }
+const chatMsgs = new Map();    // conversa -> [{ id, de, para, texto, t }]
+const chatLidas = new Map();   // "leitor|conversa" -> último id lido
+const chave = n => n.toLowerCase();
+const conversa = (a, b) => [chave(a), chave(b)].sort().join('|');
+
+function chatAuth(req, res, criar) {
+  const o = req.headers.origin;
+  if (o && !ORIGENS.includes(o)) { res.sendStatus(403); return null; }
+  if (!limitar('ch:' + req.ip, 300, 60000)) { res.status(429).json({ erro: 'Muitas requisições.' }); return null; }
+  const nome = txt((req.body || {}).nome, 30), token = txt((req.body || {}).token, 64);
+  if (!nome || !/^[\w-]{16,64}$/.test(token)) { res.status(400).json({ erro: 'Dados inválidos.' }); return null; }
+  let u = chatUsers.get(chave(nome));
+  if (!u && criar) {
+    if (chatUsers.size >= 2000) { res.status(503).json({ erro: 'Bate-papo lotado.' }); return null; }
+    u = { nome, token, ultimo: agora() };
+    chatUsers.set(chave(nome), u);
+  }
+  if (!u) { res.status(401).json({ erro: 'Entre no bate-papo primeiro.' }); return null; }
+  if (u.token !== token) { res.status(409).json({ erro: 'Esse nome já está sendo usado por outra pessoa. Saia da conta e crie outro usuário.' }); return null; }
+  u.ultimo = agora();
+  return u;
+}
+
+const naoLidas = (eu, outro) => {
+  const c = conversa(eu.nome, outro.nome), lida = chatLidas.get(chave(eu.nome) + '|' + c) || 0;
+  return (chatMsgs.get(c) || []).filter(m => m.de === outro.nome && m.id > lida).length;
+};
+
+app.post('/api/chat/entrar', (req, res) => { if (chatAuth(req, res, true)) res.json({ ok: true }); });
+
+app.post('/api/chat/sair', (req, res) => {
+  const u = chatAuth(req, res, false);
+  if (u) { chatUsers.delete(chave(u.nome)); res.json({ ok: true }); }
+});
+
+app.post('/api/chat/usuarios', (req, res) => {
+  const eu = chatAuth(req, res, false); if (!eu) return;
+  const n = agora();
+  const lista = [...chatUsers.values()].filter(u => u !== eu).map(u => ({
+    nome: u.nome,
+    online: n - u.ultimo < 60000 || [...sessoes.values()].some(s => s.nome && chave(s.nome) === chave(u.nome) && n - s.ultimo < 30000),
+    naoLidas: naoLidas(eu, u)
+  }));
+  lista.sort((a, b) => (b.naoLidas - a.naoLidas) || (b.online - a.online) || a.nome.localeCompare(b.nome));
+  res.json({ usuarios: lista.slice(0, 200) });
+});
+
+app.post('/api/chat/novas', (req, res) => {
+  const eu = chatAuth(req, res, false); if (!eu) return;
+  let total = 0;
+  for (const u of chatUsers.values()) if (u !== eu) total += naoLidas(eu, u);
+  res.json({ total });
+});
+
+app.post('/api/chat/mensagens', (req, res) => {
+  const eu = chatAuth(req, res, false); if (!eu) return;
+  const outro = chatUsers.get(chave(txt(req.body.com, 30)));
+  if (!outro) return res.json({ mensagens: [], existe: false });
+  const c = conversa(eu.nome, outro.nome), depois = Number(req.body.depois) || 0;
+  const todas = chatMsgs.get(c) || [];
+  const novas = todas.filter(m => m.id > depois).slice(-100);
+  if (todas.length) chatLidas.set(chave(eu.nome) + '|' + c, todas[todas.length - 1].id);
+  res.json({ mensagens: novas, existe: true, online: agora() - outro.ultimo < 60000 });
+});
+
+app.post('/api/chat/enviar', (req, res) => {
+  const eu = chatAuth(req, res, false); if (!eu) return;
+  if (!limitar('msg:' + chave(eu.nome), 20, 60000)) return res.status(429).json({ erro: 'Calma! Espere um pouco para enviar mais mensagens.' });
+  const outro = chatUsers.get(chave(txt(req.body.para, 30)));
+  const texto = txt(req.body.texto, 300);
+  if (!outro || outro === eu) return res.status(404).json({ erro: 'Usuário não encontrado.' });
+  if (!texto) return res.status(400).json({ erro: 'Mensagem vazia.' });
+  const c = conversa(eu.nome, outro.nome), lista = chatMsgs.get(c) || [];
+  lista.push({ id: proxId++, de: eu.nome, para: outro.nome, texto, t: new Date().toISOString() });
+  if (lista.length > 300) lista.splice(0, lista.length - 300);
+  chatMsgs.set(c, lista);
+  res.json({ ok: true });
+});
+
 // limpeza periódica da memória
 setInterval(() => {
   const dia = agora() - 24 * 3600e3;
