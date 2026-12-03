@@ -82,6 +82,8 @@ footer a{color:#60a5fa}.btn{background:#16a34a;color:#fff;border:0;border-radius
 <div class="pop" id="pn"><b>Notificações</b>
 <label style="display:flex;gap:8px;margin:10px 0"><input type="checkbox" id="som" checked> Som ao clicar no site</label>
 <label class="mut">Volume <input type="range" id="vol" min="0" max="100" value="50"></label>
+<button id="pushbtn" onclick="alternarPush()" style="margin-top:8px;background:#12203b;border:1px solid #1b2a4a">🔔 Ativar alertas com o painel fechado</button>
+<div id="pushinfo" class="mut" style="font-size:11px;margin-top:4px"></div>
 <div id="ev" class="mut" style="margin-top:8px;font-size:11px"></div></div>
 <div class="pop" id="pf"><b id="pun">Shopping Night</b><div class="mut" style="margin-bottom:6px">Perfil do painel</div>
 <button onclick="go('cfg');pop()">Configurações</button><button onclick="sair()">Sair da conta</button></div>
@@ -149,8 +151,29 @@ async function entrar(){const b=$("lb");b.textContent="Conectando… (pode levar
  try{const r=await fetch(API+"/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({usuario:$("lu").value,senha:$("lp").value})});const j=await r.json();
  if(!r.ok){login(j.erro||"Erro ao entrar.");return}
  tk=j.token;try{sessionStorage.setItem("pn_tk",tk)}catch(e){}fechar();carregar()}catch(e){login("Não foi possível conectar ao servidor. Tente de novo.")}}
-function sair(){tk=null;try{sessionStorage.removeItem("pn_tk")}catch(e){}Object.assign(S,{vis:[],orders:[],pages:[],acc:0,on:0,clicks:0,tm:0,hours:Array(24).fill(0)});render();login()}
+function sair(){pushCancelar();tk=null;try{sessionStorage.removeItem("pn_tk")}catch(e){}Object.assign(S,{vis:[],orders:[],pages:[],acc:0,on:0,clicks:0,tm:0,hours:Array(24).fill(0)});render();login()}
 let ac;function beep(){if(!$("som").checked)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.value=$("vol").value/400;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.15)}catch(e){}}
+// ---- Alertas push (Service Worker): avisam mesmo com o painel fechado ----
+function b64(v){const p="=".repeat((4-v.length%4)%4),r=atob((v+p).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from([...r].map(c=>c.charCodeAt(0)))}
+const pushOk=()=>"serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;
+async function pushInscrever(){
+ const reg=await navigator.serviceWorker.register("sw.js");await navigator.serviceWorker.ready;
+ const j=await (await fetch(API+"/api/push/chave")).json();if(!j.chave)throw new Error("sem chave");
+ const key=b64(j.chave);let sub=await reg.pushManager.getSubscription();
+ if(sub){const a=sub.options&&sub.options.applicationServerKey;if(!a||new Uint8Array(a).join()!=key.join()){await sub.unsubscribe();sub=null}}
+ if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});
+ const r=await fetch(API+"/api/push/admin",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+tk},body:JSON.stringify({subscription:sub.toJSON()})});
+ if(!r.ok)throw new Error("falhou");
+}
+function pushStatus(){const i=$("pushinfo"),b=$("pushbtn");if(!pushOk()){i.textContent="Este navegador não permite alertas.";b.style.display="none";return}
+ if(Notification.permission=="granted"){i.textContent="✅ Alertas ativos neste aparelho (o som é o do próprio aparelho).";b.style.display="none"}
+ else if(Notification.permission=="denied"){i.textContent="Alertas bloqueados. Libere nas configurações do navegador.";b.style.display="none"}
+ else i.textContent=""}
+async function alternarPush(){if(!pushOk())return pushStatus();
+ try{const p=await Notification.requestPermission();if(p=="granted"){await pushInscrever();pushOk.feito=1}}catch(e){$("pushinfo").textContent="Não foi possível ativar agora. Tente de novo."}
+ pushStatus()}
+async function pushCancelar(){try{const reg=await navigator.serviceWorker.getRegistration();const s=reg&&await reg.pushManager.getSubscription();
+ if(s&&tk){fetch(API+"/api/push/admin/cancelar",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+tk},body:JSON.stringify({endpoint:s.endpoint})});await s.unsubscribe()}}catch(e){}}
 let ultId=0,primeira=true;
 async function carregar(){if(!tk)return;
  try{const r=await fetch(API+"/api/resumo",{headers:{Authorization:"Bearer "+tk}});
@@ -167,7 +190,8 @@ async function carregar(){if(!tk)return;
  if(!primeira&&novos.length){bd+=novos.length;$("bd").textContent=bd;beep()}
  primeira=false;if(j.eventos.length)ultId=Math.max(ultId,...j.eventos.map(e=>e.id));
  $("ev").innerHTML=logs.slice(0,4).join("<br>");
- $("up").textContent=new Date(j.atualizado).toLocaleString("pt-BR");render()}catch(e){$("up").textContent="Sem conexão com o servidor"}}
+ $("up").textContent=new Date(j.atualizado).toLocaleString("pt-BR");render();
+ if(pushOk()&&Notification.permission=="granted"&&!pushOk.feito){pushOk.feito=1;pushInscrever().catch(()=>{pushOk.feito=0})}}catch(e){$("up").textContent="Sem conexão com o servidor"}}
 // Economiza horas do Render: só atualiza com a aba aberta e com atividade (mouse, toque, teclado) nos últimos 60 segundos
 let ult=Date.now(),pausado=false,busy=false;
 const ativo=()=>!document.hidden&&Date.now()-ult<60000;
@@ -175,7 +199,7 @@ async function atualizar(){if(busy)return;busy=true;try{await carregar()}finally
 function acordar(){pausado=false;$("pz").style.display="none";if(tk)atualizar()}
 ["mousemove","mousedown","keydown","touchstart","scroll","wheel"].forEach(e=>addEventListener(e,()=>{ult=Date.now();if(pausado)acordar()},{passive:true}));
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){ult=Date.now();if(pausado)acordar()}});
-function iniciar(){render();if(tk)atualizar();else login();
+function iniciar(){render();pushStatus();if(tk)atualizar();else login();
  setInterval(()=>{if(!tk)return;if(ativo())atualizar();else if(!pausado){pausado=true;$("pz").style.display="inline"}},10000)}
 setInterval(()=>{S.vis.forEach(v=>{if(v.on)v.t++});document.querySelectorAll("[data-vi]").forEach(e=>e.textContent=fmt(S.vis[e.dataset.vi].t))},1000);
 function rel(){const o=ORI.map((x,i)=>`${x}: ${S.ori[i]}%`).join(" | "),d=DEV.map((x,i)=>`${x}: ${S.dev[i]}%`).join(" | ");
