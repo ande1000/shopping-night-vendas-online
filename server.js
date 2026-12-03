@@ -63,6 +63,7 @@ async function geo(ip) {
 function addEvento(texto) {
   eventos.unshift({ id: proxId++, t: new Date().toISOString(), texto });
   if (eventos.length > 200) eventos.length = 200;
+  notificarAdmin(texto);
 }
 
 // ---------- limite de requisições ----------
@@ -108,6 +109,7 @@ app.post('/api/evento', async (req, res) => {
   const prod = txt(b.produto, 60);
 
   if (b.tipo === 'clique') { s.cliques++; cliquesTotal.n++; addEvento(`${quem} clicou em ${prod || 'um item'}`); }
+  if (b.tipo === 'produto') addEvento(`${quem} abriu ${prod || 'um produto'}`);
   if (b.tipo === 'zoom') { s.cliques++; cliquesTotal.n++; addEvento(`${quem} ampliou a foto de ${prod}`); }
   if (b.tipo === 'compartilhar') { cliquesTotal.compart++; addEvento(`${quem} compartilhou o link`); }
   if (b.tipo === 'cadastro') addEvento(`${quem} fez cadastro`);
@@ -175,6 +177,47 @@ app.get('/api/resumo', auth, (req, res) => {
   });
 });
 
+// ---------- NOTIFICAÇÕES PUSH (Web Push + Service Worker) ----------
+// O aviso aparece mesmo com o site/painel fechado. O som é o som de notificação do próprio aparelho.
+let webpush = null;
+try { webpush = require('web-push'); } catch (e) { console.warn('Pacote web-push não instalado: notificações desativadas.'); }
+let VAPID = { pub: process.env.VAPID_PUBLIC_KEY, priv: process.env.VAPID_PRIVATE_KEY };
+if (webpush) {
+  if (!VAPID.pub || !VAPID.priv) {
+    const k = webpush.generateVAPIDKeys();
+    VAPID = { pub: k.publicKey, priv: k.privateKey };
+    console.warn('=== Chaves de notificação TEMPORÁRIAS (valem só até reiniciar). Para fixar, crie estas variáveis no Render: ===');
+    console.warn('VAPID_PUBLIC_KEY=' + VAPID.pub);
+    console.warn('VAPID_PRIVATE_KEY=' + VAPID.priv);
+  }
+  webpush.setVapidDetails(process.env.VAPID_EMAIL || 'https://shopping-night.vercel.app', VAPID.pub, VAPID.priv);
+}
+const ICONE = 'https://res.cloudinary.com/yvymkuls/image/upload/w_192,h_192,c_fill,f_png/v1795363010/WhatsApp_Image_2026-11-22_at_12.51.12.jpg';
+const adminSubs = new Map();   // endpoint -> inscrição do dono (painel)
+const chatSubs = new Map();    // nome minúsculo -> Map(endpoint -> inscrição)
+
+function subValida(sub) {
+  return sub && typeof sub.endpoint === 'string' && sub.endpoint.startsWith('https://') && sub.endpoint.length < 600 &&
+    sub.keys && typeof sub.keys.p256dh === 'string' && typeof sub.keys.auth === 'string' && sub.keys.p256dh.length < 200 && sub.keys.auth.length < 100;
+}
+async function enviarPush(sub, payload, remover) {
+  if (!webpush) return;
+  try { await webpush.sendNotification(sub, JSON.stringify(payload), { TTL: 120, urgency: 'high' }); }
+  catch (e) { if (e && (e.statusCode === 404 || e.statusCode === 410)) remover(); }
+}
+let ultPushAdmin = 0;
+function notificarAdmin(texto) {
+  if (!webpush || !adminSubs.size || agora() - ultPushAdmin < 3000) return; // no máximo 1 aviso a cada 3 segundos
+  ultPushAdmin = agora();
+  for (const [ep, sub] of adminSubs) enviarPush(sub, { titulo: 'Shopping Night', corpo: texto, url: '/painel/', tag: 'evento', icone: ICONE }, () => adminSubs.delete(ep));
+}
+function notificarChat(nomeDestino, payload) {
+  const m = chatSubs.get(nomeDestino.toLowerCase());
+  if (m) for (const [ep, sub] of m) enviarPush(sub, Object.assign({ icone: ICONE }, payload), () => m.delete(ep));
+}
+
+app.get('/api/push/chave', (_, res) => res.json({ chave: webpush ? VAPID.pub : '' }));
+
 // ---------- BATE-PAPO ENTRE CLIENTES ----------
 // Tudo em memória (some quando o servidor reinicia). Cada nome de usuário pertence a um "token"
 // guardado no aparelho de quem criou, assim ninguém consegue usar o nome de outra pessoa.
@@ -211,7 +254,7 @@ app.post('/api/chat/entrar', (req, res) => { if (chatAuth(req, res, true)) res.j
 
 app.post('/api/chat/sair', (req, res) => {
   const u = chatAuth(req, res, false);
-  if (u) { chatUsers.delete(chave(u.nome)); res.json({ ok: true }); }
+  if (u) { chatUsers.delete(chave(u.nome)); chatSubs.delete(chave(u.nome)); res.json({ ok: true }); }
 });
 
 app.post('/api/chat/usuarios', (req, res) => {
@@ -255,6 +298,28 @@ app.post('/api/chat/enviar', (req, res) => {
   lista.push({ id: proxId++, de: eu.nome, para: outro.nome, texto, t: new Date().toISOString() });
   if (lista.length > 300) lista.splice(0, lista.length - 300);
   chatMsgs.set(c, lista);
+  notificarChat(outro.nome, { titulo: 'Mensagem de ' + eu.nome, corpo: texto.slice(0, 120), url: '/?chat=1', tag: 'chat-' + chave(eu.nome) });
+  addEvento(`${eu.nome} enviou uma mensagem no bate-papo`);
+  res.json({ ok: true });
+});
+
+// ---------- inscrição das notificações ----------
+app.post('/api/push/admin', auth, (req, res) => {
+  const sub = (req.body || {}).subscription;
+  if (!subValida(sub) || (adminSubs.size >= 10 && !adminSubs.has(sub.endpoint))) return res.sendStatus(400);
+  adminSubs.set(sub.endpoint, sub);
+  res.json({ ok: true });
+});
+app.post('/api/push/admin/cancelar', auth, (req, res) => { adminSubs.delete(txt((req.body || {}).endpoint, 600)); res.json({ ok: true }); });
+
+app.post('/api/push/chat', (req, res) => {
+  const u = chatAuth(req, res, false); if (!u) return;
+  const sub = (req.body || {}).subscription;
+  if (!subValida(sub)) return res.sendStatus(400);
+  let m = chatSubs.get(chave(u.nome));
+  if (!m) { if (chatSubs.size >= 3000) return res.sendStatus(503); m = new Map(); chatSubs.set(chave(u.nome), m); }
+  if (m.size >= 5 && !m.has(sub.endpoint)) return res.sendStatus(400);
+  m.set(sub.endpoint, sub);
   res.json({ ok: true });
 });
 
