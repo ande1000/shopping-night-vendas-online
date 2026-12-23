@@ -211,6 +211,10 @@ function notificarAdmin(texto) {
   ultPushAdmin = agora();
   for (const [ep, sub] of adminSubs) enviarPush(sub, { titulo: 'Shopping Night', corpo: texto, url: '/painel/', tag: 'evento', icone: ICONE }, () => adminSubs.delete(ep));
 }
+function notificarAdminDireto(p) {   // aviso de mensagem: não entra no limite de 1 aviso a cada 3 segundos
+  if (!webpush) return;
+  for (const [ep, sub] of adminSubs) enviarPush(sub, { titulo: p.titulo, corpo: p.corpo, url: '/painel/', tag: p.tag, icone: ICONE }, () => adminSubs.delete(ep));
+}
 function notificarChat(nomeDestino, payload) {
   const m = chatSubs.get(nomeDestino.toLowerCase());
   if (m) for (const [ep, sub] of m) enviarPush(sub, Object.assign({ icone: ICONE }, payload), () => m.delete(ep));
@@ -225,6 +229,9 @@ const chatUsers = new Map();   // nome minúsculo -> { nome, token, ultimo }
 const chatMsgs = new Map();    // conversa -> [{ id, de, para, texto, t }]
 const chatLidas = new Map();   // "leitor|conversa" -> último id lido
 const chave = n => n.toLowerCase();
+const NOME_LOJA = 'Shopping Night';
+const lojaChat = { nome: NOME_LOJA, token: crypto.randomBytes(24).toString('hex'), ultimo: agora(), admin: true };
+chatUsers.set(chave(NOME_LOJA), lojaChat);   // nome reservado: o painel conversa por ele
 const conversa = (a, b) => [chave(a), chave(b)].sort().join('|');
 
 function chatAuth(req, res, criar) {
@@ -245,12 +252,30 @@ function chatAuth(req, res, criar) {
   return u;
 }
 
+const ultimaMsg = (eu, outro) => {
+  const lista = chatMsgs.get(conversa(eu.nome, outro.nome)) || [];
+  const m = lista[lista.length - 1];
+  return m ? { texto: m.texto.slice(0, 60), t: m.t, minha: m.de === eu.nome } : null;
+};
+
 const naoLidas = (eu, outro) => {
   const c = conversa(eu.nome, outro.nome), lida = chatLidas.get(chave(eu.nome) + '|' + c) || 0;
   return (chatMsgs.get(c) || []).filter(m => m.de === outro.nome && m.id > lida).length;
 };
 
-app.post('/api/chat/entrar', (req, res) => { if (chatAuth(req, res, true)) res.json({ ok: true }); });
+app.post('/api/chat/entrar', (req, res) => {
+  const b = req.body || {};
+  const u = chatUsers.get(chave(txt(b.nome, 30)));
+  if (u && u.pendente) {   // usuário criado pelo painel: precisa do código de acesso
+    const o = req.headers.origin;
+    if (o && !ORIGENS.includes(o)) return res.sendStatus(403);
+    if (!limitar('cod:' + req.ip, 10, 15 * 60000)) return res.status(429).json({ erro: 'Muitas tentativas. Aguarde 15 minutos.' });
+    if (txt(b.codigo, 10) !== u.codigo || !/^[\w-]{16,64}$/.test(txt(b.token, 64)))
+      return res.status(409).json({ erro: 'Esse usuário foi criado pela loja. Digite o código de acesso que você recebeu.' });
+    u.token = txt(b.token, 64); u.pendente = false; u.codigo = '';
+  }
+  if (chatAuth(req, res, true)) res.json({ ok: true });
+});
 
 app.post('/api/chat/sair', (req, res) => {
   const u = chatAuth(req, res, false);
@@ -260,12 +285,15 @@ app.post('/api/chat/sair', (req, res) => {
 app.post('/api/chat/usuarios', (req, res) => {
   const eu = chatAuth(req, res, false); if (!eu) return;
   const n = agora();
-  const lista = [...chatUsers.values()].filter(u => u !== eu).map(u => ({
+  const lista = [...chatUsers.values()].filter(u => u !== eu && !u.pendente).map(u => ({
     nome: u.nome,
+    loja: !!u.admin,
     online: n - u.ultimo < 60000 || [...sessoes.values()].some(s => s.nome && chave(s.nome) === chave(u.nome) && n - s.ultimo < 30000),
-    naoLidas: naoLidas(eu, u)
+    naoLidas: naoLidas(eu, u),
+    ultima: ultimaMsg(eu, u)
   }));
-  lista.sort((a, b) => (b.naoLidas - a.naoLidas) || (b.online - a.online) || a.nome.localeCompare(b.nome));
+  const quando = x => (x.ultima ? Date.parse(x.ultima.t) : 0);
+  lista.sort((a, b) => (b.loja - a.loja) || (quando(b) - quando(a)) || (b.online - a.online) || a.nome.localeCompare(b.nome));
   res.json({ usuarios: lista.slice(0, 200) });
 });
 
@@ -298,8 +326,68 @@ app.post('/api/chat/enviar', (req, res) => {
   lista.push({ id: proxId++, de: eu.nome, para: outro.nome, texto, t: new Date().toISOString() });
   if (lista.length > 300) lista.splice(0, lista.length - 300);
   chatMsgs.set(c, lista);
-  notificarChat(outro.nome, { titulo: 'Mensagem de ' + eu.nome, corpo: texto.slice(0, 120), url: '/?chat=1', tag: 'chat-' + chave(eu.nome) });
-  addEvento(`${eu.nome} enviou uma mensagem no bate-papo`);
+  if (outro.admin) {
+    addEvento(`${eu.nome} enviou uma mensagem para a loja`);
+    notificarAdminDireto({ titulo: 'Mensagem de ' + eu.nome, corpo: texto.slice(0, 120), tag: 'msg-' + chave(eu.nome) });
+  } else {
+    notificarChat(outro.nome, { titulo: 'Mensagem de ' + eu.nome, corpo: texto.slice(0, 120), url: '/?chat=1', tag: 'chat-' + chave(eu.nome) });
+  }
+  res.json({ ok: true });
+});
+
+// ---------- PAINEL: conversas com os usuários do aplicativo ----------
+app.post('/api/admin/app/usuarios', auth, (req, res) => {
+  lojaChat.ultimo = agora();
+  const n = agora();
+  const lista = [...chatUsers.values()].filter(u => !u.admin).map(u => ({
+    nome: u.nome,
+    pendente: !!u.pendente,
+    online: !u.pendente && (n - u.ultimo < 60000 || [...sessoes.values()].some(s => s.nome && chave(s.nome) === chave(u.nome) && n - s.ultimo < 30000)),
+    naoLidas: naoLidas(lojaChat, u),
+    ultima: ultimaMsg(lojaChat, u)
+  }));
+  const quando = x => (x.ultima ? Date.parse(x.ultima.t) : 0);
+  lista.sort((a, b) => (b.naoLidas > 0) - (a.naoLidas > 0) || (quando(b) - quando(a)) || (b.online - a.online) || a.nome.localeCompare(b.nome));
+  res.json({ usuarios: lista.slice(0, 500), totalNaoLidas: lista.reduce((t, x) => t + x.naoLidas, 0) });
+});
+
+app.post('/api/admin/app/mensagens', auth, (req, res) => {
+  lojaChat.ultimo = agora();
+  const u = chatUsers.get(chave(txt((req.body || {}).com, 30)));
+  if (!u || u.admin) return res.json({ mensagens: [], existe: false });
+  const c = conversa(lojaChat.nome, u.nome), depois = Number((req.body || {}).depois) || 0;
+  const todas = chatMsgs.get(c) || [];
+  if (todas.length) chatLidas.set(chave(lojaChat.nome) + '|' + c, todas[todas.length - 1].id);
+  res.json({ mensagens: todas.filter(m => m.id > depois).slice(-100), existe: true });
+});
+
+app.post('/api/admin/app/enviar', auth, (req, res) => {
+  lojaChat.ultimo = agora();
+  const u = chatUsers.get(chave(txt((req.body || {}).para, 30)));
+  const texto = txt((req.body || {}).texto, 300);
+  if (!u || u.admin) return res.status(404).json({ erro: 'Usuário não encontrado.' });
+  if (!texto) return res.status(400).json({ erro: 'Mensagem vazia.' });
+  const c = conversa(lojaChat.nome, u.nome), lista = chatMsgs.get(c) || [];
+  lista.push({ id: proxId++, de: lojaChat.nome, para: u.nome, texto, t: new Date().toISOString() });
+  if (lista.length > 300) lista.splice(0, lista.length - 300);
+  chatMsgs.set(c, lista);
+  notificarChat(u.nome, { titulo: 'Shopping Night', corpo: texto.slice(0, 120), url: '/?chat=1', tag: 'chat-loja' });
+  res.json({ ok: true });
+});
+
+app.post('/api/admin/app/criar', auth, (req, res) => {
+  const nome = txt((req.body || {}).nome, 20);
+  if (nome.length < 2) return res.status(400).json({ erro: 'Digite um nome com pelo menos 2 letras.' });
+  if (chatUsers.has(chave(nome))) return res.status(409).json({ erro: 'Esse nome já existe.' });
+  if (chatUsers.size >= 2000) return res.status(503).json({ erro: 'Limite de usuários atingido.' });
+  const codigo = String(crypto.randomInt(100000, 1000000));
+  chatUsers.set(chave(nome), { nome, token: null, ultimo: 0, pendente: true, codigo });
+  res.json({ nome, codigo });
+});
+
+app.post('/api/admin/app/remover', auth, (req, res) => {
+  const u = chatUsers.get(chave(txt((req.body || {}).nome, 30)));
+  if (u && !u.admin) { chatUsers.delete(chave(u.nome)); chatSubs.delete(chave(u.nome)); }
   res.json({ ok: true });
 });
 
