@@ -1,209 +1,843 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Painel Shopping Night</title>
-<link rel="icon" href="https://res.cloudinary.com/yvymkuls/image/upload/w_128,h_128,c_fill,f_png/v1795363010/WhatsApp_Image_2026-11-22_at_12.51.12.jpg">
+<link rel="icon" type="image/png" href="https://res.cloudinary.com/yvymkuls/image/upload/w_128,h_128,c_fill,f_png/v1795363010/WhatsApp_Image_2026-11-22_at_12.51.12.jpg">
 <style>
-:root{--bg:#050b1a;--c:#0a1328;--b:#1b2a4a;--y:#ffc400;--t:#e8eefc;--m:#8fa0c4;--g:#22e55c;--f:Inter,system-ui,Arial,sans-serif}
-*{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--t);font-family:var(--f);display:flex;height:100vh;overflow:hidden;font-size:13px}
-.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-#sb{width:210px;background:#02060f;border-right:1px solid var(--b);padding:12px;display:flex;flex-direction:column;gap:10px;overflow:auto;transition:.2s}
-.logo{text-align:center}.logo img{width:72px;height:72px;border-radius:14px;object-fit:cover;border:2px solid var(--y)}
-.logo b{display:block;font-size:18px;color:var(--y);margin-top:4px}.logo small{color:var(--m);font-size:10px}
-nav{display:flex;flex-direction:column;gap:2px}
-nav a{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:8px;cursor:pointer}
-nav a:hover{background:#0e1a33}nav a.on{background:var(--y);color:#000;font-weight:700}
-.st{margin-top:auto;border:1px solid #14532d;background:#06190e;border-radius:10px;padding:10px;font-size:11px;color:var(--m)}.st b{color:var(--g);font-size:13px}
-main{flex:1;display:flex;flex-direction:column;min-width:0}
-header{display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid var(--b);position:relative}
-header h1{font-size:20px}header p{color:var(--m);font-size:12px}
-.hb{background:none;border:0;color:var(--t);cursor:pointer;position:relative;padding:4px;display:flex;align-items:center;gap:8px;font:inherit}
-.sp{flex:1}.sg{color:var(--y);width:34px;height:34px}
-.bd{position:absolute;top:-4px;right:-4px;background:#ef4444;color:#fff;border-radius:50%;font-size:10px;width:16px;height:16px;display:flex;align-items:center;justify-content:center}
-.av{width:34px;height:34px;border-radius:50%;background:#7c3aed;display:flex;align-items:center;justify-content:center;font-weight:700}
-#v{flex:1;overflow:auto;padding:16px 18px}
-.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.k{border-radius:12px;padding:14px;display:flex;gap:12px;align-items:center;border:1px solid}
-.k .ic{width:50px;height:50px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.12)}
-.k .ic .i{width:28px;height:28px}.k small{display:block;color:#dfe8ff}.k b{font-size:24px}.k em{font-style:normal;color:#4ade80;font-size:11px;margin-left:6px}
-.k1{background:linear-gradient(135deg,#0b2a6b,#0a1c44);border-color:#2563eb}.k2{background:linear-gradient(135deg,#0b5a25,#073a18);border-color:#22c55e}
-.k3{background:linear-gradient(135deg,#5b21b6,#2e1065);border-color:#a855f7}.k4{background:linear-gradient(135deg,#a84d05,#5c2a02);border-color:#f59e0b}
-.r2{display:grid;grid-template-columns:2fr 1.2fr;gap:14px;margin-top:14px}.r3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
-.cd{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:14px;min-width:0}
-.cd h3{font-size:14px;margin-bottom:10px;display:flex;gap:8px;align-items:center}.cd h3 .i{color:var(--g)}
-.rw{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #12203b}.rw:first-of-type{border:0}
-.on1{color:var(--g)}.mut{color:var(--m)}.bar{height:5px;background:#1a2442;border-radius:9px;flex:1}.bar i{display:block;height:100%;background:#a855f7;border-radius:9px}
-.dn{display:flex;align-items:center;gap:14px}.lg div{display:flex;align-items:center;gap:6px;margin:5px 0}.lg i{width:10px;height:10px;border-radius:50%}
-footer{display:flex;align-items:center;gap:12px;padding:8px 18px;border-top:1px solid var(--b);color:var(--m);font-size:11px;flex-wrap:wrap}
-footer a{color:#60a5fa}.btn{background:#16a34a;color:#fff;border:0;border-radius:8px;padding:9px 14px;font:700 13px var(--f);cursor:pointer;display:flex;gap:6px;align-items:center}
-.pop{position:absolute;right:18px;top:62px;background:var(--c);border:1px solid var(--b);border-radius:10px;padding:12px;z-index:50;min-width:230px;display:none}.pop.s{display:block}
-.pop button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--t);padding:8px;cursor:pointer;font:inherit;border-radius:6px}.pop button:hover{background:#12203b}
-.ov{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;z-index:99}.ov.s{display:flex}
-.ov>div{background:var(--c);border:1px solid var(--y);border-radius:14px;padding:22px;width:min(380px,92vw)}
-.ov input,.ov select{width:100%;padding:10px;margin:8px 0;border-radius:8px;border:1px solid var(--b);background:#050b1a;color:var(--t);font:inherit}
-.ov .btn{width:100%;justify-content:center;margin-top:6px;background:var(--y);color:#000}
-@media(max-width:900px){#sb{position:fixed;z-index:60;height:100%;left:-230px}#sb.o{left:0}.g4,.r2,.r3{grid-template-columns:1fr 1fr}.r2,.r3{grid-template-columns:1fr}}
-@media(max-width:560px){.g4{grid-template-columns:1fr}header p{display:none}}
-</style></head><body>
-<svg width="0" height="0" style="position:absolute"><defs>
-<symbol id="home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></symbol>
-<symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M16 5a3 3 0 010 6M18 14c2 1 3 3 3 6"/></symbol>
-<symbol id="click" viewBox="0 0 24 24"><path d="M5 3l14 8-6 2 4 7-3 1-4-7-5 4z"/></symbol>
-<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-<symbol id="file" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5"/></symbol>
-<symbol id="chart" viewBox="0 0 24 24"><path d="M5 20v-6M10 20V9M15 20V4M20 20v-9"/></symbol>
-<symbol id="phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
-<symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-12a7 7 0 00-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
-<symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
-<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 115 0c0 2-2.500 2-2.500 4M12 17v.5"/></symbol>
-<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
-<symbol id="bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0112 0v5l2 2H4zM10 21h4"/></symbol>
-<symbol id="menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
-<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
-<symbol id="pulse" viewBox="0 0 24 24"><path d="M2 12h5l2-6 4 12 2-6h7"/></symbol>
-<symbol id="caret" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
-</defs></svg>
+  :root {
+    --bg-app: #ffffff;
+    --bg-sidebar: #f0f2f5;
+    --bg-panel: #ffffff;
+    --bg-chat: #efeae2;
+    --bg-header: #f0f2f5;
+    --bg-msg-in: #ffffff;
+    --bg-msg-out: #d9fdd3;
+    --text-primary: #111b21;
+    --text-secondary: #667781;
+    --border-color: #e9edef;
+    --green: #00a884;
+    --green-dark: #008069;
+    --hover: #f5f6f6;
+    --active-chat: #f0f2f5;
+    --icon: #54656f;
+    --badge: #25d366;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
 
-<aside id="sb">
-<div class="logo"><img src="https://res.cloudinary.com/yvymkuls/image/upload/w_160,h_160,c_fill,f_png/v1795363010/WhatsApp_Image_2026-11-22_at_12.51.12.jpg" alt="Logo"><b>Shopping Night</b><small>Seu Site Sempre Online</small></div>
-<nav id="nav"></nav>
-<div class="st"><b>● Site Online</b><br>Última atualização:<br><span id="up"></span></div>
-</aside>
+  body.dark {
+    --bg-app: #111b21;
+    --bg-sidebar: #202c33;
+    --bg-panel: #111b21;
+    --bg-chat: #0b141a;
+    --bg-header: #202c33;
+    --bg-msg-in: #202c33;
+    --bg-msg-out: #005c4b;
+    --text-primary: #e9edef;
+    --text-secondary: #8696a0;
+    --border-color: #222d34;
+    --green: #00a884;
+    --green-dark: #00a884;
+    --hover: #2a3942;
+    --active-chat: #2a3942;
+    --icon: #aebac1;
+  }
 
-<main>
-<header>
-<button class="hb" onclick="modal('menu')" aria-label="Menu"><svg class="i"><use href="#menu"/></svg></button>
-<svg class="i sg"><use href="#chart"/></svg>
-<div><h1>Shopping Light</h1><p>Monitore em tempo real quem está acessando seu site</p></div>
-<div class="sp"></div>
-<button class="hb" onclick="pop('pn')" aria-label="Notificações"><svg class="i"><use href="#bell"/></svg><span class="bd" id="bd">0</span></button>
-<button class="hb" onclick="pop('pf')"><span class="av">SN</span><span id="un">Shopping Night</span><svg class="i"><use href="#caret"/></svg></button>
-<div class="pop" id="pn"><b>Notificações</b>
-<label style="display:flex;gap:8px;margin:10px 0"><input type="checkbox" id="som" checked> Som ao clicar no site</label>
-<label class="mut">Volume <input type="range" id="vol" min="0" max="100" value="50"></label>
-<button id="pushbtn" onclick="alternarPush()" style="margin-top:8px;background:#12203b;border:1px solid #1b2a4a">🔔 Ativar alertas com o painel fechado</button>
-<div id="pushinfo" class="mut" style="font-size:11px;margin-top:4px"></div>
-<div id="ev" class="mut" style="margin-top:8px;font-size:11px"></div></div>
-<div class="pop" id="pf"><b id="pun">Shopping Night</b><div class="mut" style="margin-bottom:6px">Perfil do painel</div>
-<button onclick="go('cfg');pop()">Configurações</button><button onclick="sair()">Sair da conta</button></div>
-</header>
-<div id="v"></div>
-<footer><svg class="i" style="color:var(--g)"><use href="#pulse"/></svg> Sistema de Monitoramento Ativo · Atualização automática a cada 10 segundos enquanto você usa o painel <span id="pz" style="color:#f59e0b;display:none">⏸ Pausado por falta de atividade — mexa o mouse para continuar</span>
-<span class="sp"></span><svg class="i"><use href="#globe"/></svg> Seu Site: <a href="https://shopping-night.vercel.app/" target="_blank" rel="noopener">https://shopping-night.vercel.app/</a>
-<button class="btn" onclick="rel()"><svg class="i"><use href="#chart"/></svg> Gerar Relatório</button></footer>
-</main>
-<div class="ov" id="ov"><div id="mb"></div></div>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+    background: #d1d7db;
+    height: 100vh;
+    overflow: hidden;
+    color: var(--text-primary);
+  }
+
+  .app {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    background: var(--bg-app);
+  }
+
+  /* ---------- BARRA LATERAL DE ÍCONES ---------- */
+  .nav-rail {
+    width: 64px;
+    background: var(--bg-sidebar);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 0;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .nav-top, .nav-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    width: 100%;
+  }
+  .nav-icon {
+    position: relative;
+    width: 40px; height: 40px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%;
+    cursor: pointer;
+    color: var(--icon);
+    transition: background .15s;
+  }
+  .nav-icon:hover { background: var(--hover); }
+  .nav-icon.active { color: var(--green); background: rgba(0,168,132,.1); }
+  .nav-icon svg { width: 24px; height: 24px; fill: currentColor; }
+  .badge {
+    position: absolute;
+    top: 0; right: 0;
+    background: var(--badge);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    min-width: 18px; height: 18px;
+    border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    padding: 0 4px;
+  }
+  .profile-pic {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg,#8e44ad,#3498db);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 700; font-size: 14px;
+    cursor: pointer;
+  }
+
+  /* ---------- PAINEL DE CONVERSAS ---------- */
+  .sidebar {
+    width: 380px;
+    background: var(--bg-panel);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+  }
+  .sidebar-header {
+    height: 60px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg-header);
+    border-bottom: 1px solid var(--border-color);
+  }
+  .sidebar-header h1 {
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .header-actions { display: flex; gap: 8px; align-items: center; }
+  .icon-btn {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: var(--icon);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background .15s;
+  }
+  .icon-btn:hover { background: var(--hover); }
+  .icon-btn svg { width: 22px; height: 22px; fill: currentColor; }
+  .new-chat-btn {
+    background: var(--green);
+    color: #fff;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: none;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+  }
+  .new-chat-btn:hover { background: var(--green-dark); }
+  .new-chat-btn svg { width: 20px; height: 20px; fill: #fff; }
+
+  .search-box {
+    padding: 8px 12px;
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--border-color);
+  }
+  .search-input-wrap {
+    display: flex;
+    align-items: center;
+    background: var(--bg-sidebar);
+    border-radius: 8px;
+    padding: 0 12px;
+    height: 38px;
+    gap: 8px;
+  }
+  .search-input-wrap svg { width: 18px; height: 18px; fill: var(--text-secondary); }
+  .search-input-wrap input {
+    border: none;
+    background: transparent;
+    outline: none;
+    width: 100%;
+    font-size: 14px;
+    color: var(--text-primary);
+  }
+  .search-input-wrap input::placeholder { color: var(--text-secondary); }
+
+  .filters {
+    display: flex;
+    gap: 8px;
+    padding: 8px 12px;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--bg-panel);
+  }
+  .filter-chip {
+    padding: 6px 12px;
+    border-radius: 16px;
+    font-size: 13px;
+    background: var(--bg-sidebar);
+    color: var(--text-secondary);
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all .15s;
+  }
+  .filter-chip.active {
+    background: #d9fdd3;
+    color: #008069;
+    font-weight: 600;
+  }
+  body.dark .filter-chip.active {
+    background: #005c4b;
+    color: #d9fdd3;
+  }
+  .filter-chip:hover { background: var(--hover); }
+
+  .chat-list {
+    flex: 1;
+    overflow-y: auto;
+    background: var(--bg-panel);
+  }
+  .chat-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 16px;
+    gap: 12px;
+    cursor: pointer;
+    border-bottom: 1px solid var(--border-color);
+    transition: background .15s;
+  }
+  .chat-item:hover { background: var(--hover); }
+  .chat-item.active { background: var(--active-chat); }
+  .avatar {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 700; font-size: 16px;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .avatar .online-dot {
+    position: absolute;
+    bottom: 2px; right: 2px;
+    width: 10px; height: 10px;
+    background: #25d366;
+    border-radius: 50%;
+    border: 2px solid var(--bg-panel);
+  }
+  .chat-info { flex: 1; min-width: 0; }
+  .chat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3px;
+  }
+  .chat-name {
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .chat-time {
+    font-size: 11px;
+    color: var(--text-secondary);
+    flex-shrink: 0;
+    margin-left: 8px;
+  }
+  .chat-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .chat-preview {
+    font-size: 13px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: flex; align-items: center; gap: 4px;
+  }
+  .chat-preview svg { width: 14px; height: 14px; fill: var(--text-secondary); }
+  .unread-badge {
+    background: var(--badge);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    min-width: 20px; height: 20px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    padding: 0 6px;
+    flex-shrink: 0;
+  }
+
+  /* ---------- ÁREA DE CHAT ---------- */
+  .chat-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-chat);
+    position: relative;
+    min-width: 0;
+  }
+  .chat-header {
+    height: 60px;
+    background: var(--bg-header);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    flex-shrink: 0;
+    z-index: 2;
+  }
+  .chat-header-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .chat-header-left .avatar { width: 40px; height: 40px; font-size: 14px; }
+  .chat-header-info { min-width: 0; }
+  .chat-header-info h2 {
+    font-size: 16px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .chat-header-info p {
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+  .chat-header-right { display: flex; align-items: center; gap: 4px; }
+
+  .messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .date-divider {
+    align-self: center;
+    background: var(--bg-panel);
+    color: var(--text-secondary);
+    font-size: 12px;
+    padding: 5px 12px;
+    border-radius: 8px;
+    margin: 10px 0;
+    box-shadow: var(--shadow);
+  }
+  .msg {
+    max-width: 65%;
+    padding: 6px 10px 8px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.4;
+    position: relative;
+    word-wrap: break-word;
+    box-shadow: 0 1px 1px rgba(0,0,0,0.06);
+    animation: msgIn .18s ease-out;
+  }
+  @keyframes msgIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .msg.in {
+    align-self: flex-start;
+    background: var(--bg-msg-in);
+    border-top-left-radius: 0;
+  }
+  .msg.out {
+    align-self: flex-end;
+    background: var(--bg-msg-out);
+    border-top-right-radius: 0;
+  }
+  .msg-meta {
+    font-size: 11px;
+    color: var(--text-secondary);
+    float: right;
+    margin-left: 8px;
+    margin-top: 4px;
+    display: flex; align-items: center; gap: 3px;
+  }
+  .msg-meta svg { width: 15px; height: 15px; fill: #53bdeb; }
+
+  .chat-input-bar {
+    padding: 10px 16px;
+    background: var(--bg-header);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .chat-input-wrap {
+    flex: 1;
+    background: var(--bg-panel);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    height: 44px;
+    gap: 8px;
+  }
+  .chat-input-wrap input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 15px;
+    color: var(--text-primary);
+  }
+  .chat-input-wrap input::placeholder { color: var(--text-secondary); }
+
+  /* Scrollbars */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(134,150,160,.4); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(134,150,160,.7); }
+
+  /* Responsivo básico */
+  @media (max-width: 900px) {
+    .nav-rail { display: none; }
+    .sidebar { width: 300px; }
+    .messages { padding: 16px; }
+  }
+  @media (max-width: 650px) {
+    .sidebar { display: none; }
+  }
+
+  /* ================= ADAPTAÇÃO: Shopping Night ================= */
+  .app.v-painel .sidebar, .app.v-painel #areaChat { display: none; }
+  #areaPainel { display: none; flex: 1; flex-direction: column; background: var(--bg-panel); min-width: 0; overflow: hidden; }
+  .app.v-painel #areaPainel { display: flex; }
+  .pn-topo { height: 59px; flex-shrink: 0; background: var(--bg-header); border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; padding: 0 20px; }
+  .pn-topo h2 { font-size: 19px; font-weight: 600; color: var(--text-primary); }
+  .pn-corpo { flex: 1; overflow-y: auto; padding: 20px; color: var(--text-primary); }
+  .pn-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+  .pn-card { background: var(--bg-sidebar); border-radius: 12px; padding: 16px; }
+  .pn-card small { color: var(--text-secondary); font-size: 13px; }
+  .pn-card b { display: block; font-size: 30px; margin-top: 4px; }
+  .pn-sec { background: var(--bg-sidebar); border-radius: 12px; padding: 16px; margin-bottom: 18px; }
+  .pn-sec h3 { font-size: 15px; margin-bottom: 10px; }
+  .pn-lin { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--border-color); font-size: 14px; }
+  .pn-lin:first-of-type { border-top: none; }
+  .pn-lin .grow { flex: 1; min-width: 0; }
+  .pn-lin small { color: var(--text-secondary); }
+  .pn-ok { color: var(--green); font-weight: 600; }
+  .pn-barra { height: 8px; border-radius: 4px; background: var(--border-color); flex: 1; overflow: hidden; }
+  .pn-barra i { display: block; height: 100%; background: var(--green); }
+  .pn-chart { display: flex; align-items: flex-end; gap: 4px; height: 130px; }
+  .pn-chart div { flex: 1; background: var(--green); border-radius: 3px 3px 0 0; min-height: 2px; }
+  .pn-chart-lab { display: flex; justify-content: space-between; color: var(--text-secondary); font-size: 11px; margin-top: 4px; }
+  .pn-btn { background: var(--green); color: #fff; border: none; border-radius: 20px; padding: 10px 18px; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .pn-btn.sec { background: var(--bg-header); color: var(--text-primary); border: 1px solid var(--border-color); }
+  .pn-btn.perigo { background: #d93025; }
+  .pn-vazio { padding: 50px 24px; text-align: center; color: var(--text-secondary); font-size: 14px; }
+  .avatar.loja-av { background: #00a884; }
+  .tag-pend { font-size: 11px; color: #b26a00; background: #fff3cd; border-radius: 8px; padding: 1px 6px; margin-left: 6px; }
+  .nav-icon .badge.some { display: none; }
+  .messages .vazio { margin: auto; text-align: center; color: var(--text-secondary); font-size: 15px; background: rgba(255,255,255,.7); padding: 16px 22px; border-radius: 12px; }
+  body.dark .messages .vazio { background: rgba(32,44,51,.9); }
+
+  .ov { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: none; align-items: center; justify-content: center; z-index: 100; }
+  .ov.on { display: flex; }
+  .ov-box { background: var(--bg-panel); color: var(--text-primary); border-radius: 14px; padding: 26px; width: min(380px, 92vw); box-shadow: 0 10px 40px rgba(0,0,0,.4); }
+  .ov-box h3 { font-size: 20px; margin-bottom: 6px; }
+  .ov-box p { font-size: 13px; color: var(--text-secondary); margin-bottom: 14px; line-height: 1.4; }
+  .ov-box input { width: 100%; padding: 12px 14px; margin-bottom: 10px; border: 1px solid var(--border-color); border-radius: 10px; background: var(--bg-sidebar); color: var(--text-primary); font-size: 15px; outline: none; }
+  .ov-box input:focus { border-color: var(--green); }
+  .ov-erro { color: #d93025; font-size: 13px; min-height: 18px; margin-bottom: 8px; }
+  .ov-acoes { display: flex; gap: 10px; justify-content: flex-end; margin-top: 6px; }
+  .codigo { font-size: 34px; letter-spacing: 6px; font-weight: 700; text-align: center; color: var(--green); background: var(--bg-sidebar); border-radius: 10px; padding: 12px; margin: 8px 0 12px; user-select: all; }
+  #loginOverlay { background: var(--bg-sidebar); z-index: 200; }
+  #lojaModal .loja-box { width: min(430px, 96vw); height: min(820px, 94vh); background: #000; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+  #lojaModal .loja-top { background: var(--green-dark); color: #fff; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; font-weight: 600; }
+  #lojaModal .loja-top button { background: none; border: none; color: #fff; font-size: 24px; cursor: pointer; line-height: 1; }
+  #lojaModal iframe { flex: 1; width: 100%; border: none; background: #000; }
+  .toast { position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%); background: #222; color: #fff; padding: 10px 18px; border-radius: 20px; font-size: 14px; z-index: 300; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .toast.on { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <nav class="nav-rail">
+    <div class="nav-top">
+      <div class="nav-icon active" data-v="chats" title="Conversas"><svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.4 5L2 22l5.2-1.4c1.4.8 3.1 1.4 4.8 1.4 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3C4.4 14.9 4 13.5 4 12c0-4.4 3.6-8 8-8s8 3.6 8 8-3.6 8-8 8z"/></svg><span class="badge" id="badgeChats" style="display:none">0</span></div>
+      <div class="nav-icon" data-v="visitantes" title="Visitantes no site"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg><span class="badge" id="badgeVis" style="display:none">0</span></div>
+      <div class="nav-icon" data-v="stats" title="Estatísticas"><svg viewBox="0 0 24 24"><path d="M5 9.2h3V19H5V9.2zM10.6 5h2.8v14h-2.8V5zm5.6 8H19v6h-2.8v-6z"/></svg></div>
+      <div class="nav-icon" data-v="pedidos" title="Pedidos"><svg viewBox="0 0 24 24"><path d="M18 6h-2c0-2.21-1.79-4-4-4S8 3.79 8 6H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6-2c1.1 0 2 .9 2 2h-4c0-1.1.9-2 2-2zm6 16H6V8h2v2c0 .55.45 1 1 1s1-.45 1-1V8h4v2c0 .55.45 1 1 1s1-.45 1-1V8h2v12z"/></svg></div>
+    </div>
+    <div class="nav-bottom">
+      <div class="nav-icon" id="btnLoja" title="Abrir a loja"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></div>
+      <div class="nav-icon" data-v="config" title="Configurações"><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 4 4 4 4 0 0 0-4-4zm8.9 4a8.9 8.9 0 0 0-.1-1.3l2.1-1.6-2-3.5-2.5 1a8.4 8.4 0 0 0-2.2-1.3L15.8 2h-4l-.4 2.7a8.4 8.4 0 0 0-2.2 1.3l-2.5-1-2 3.5L6.8 10a8.9 8.9 0 0 0-.1 1.3 8.9 8.9 0 0 0 .1 1.3l-2.1 1.6 2 3.5 2.5-1a8.4 8.4 0 0 0 2.2 1.3L11.8 22h4l.4-2.7a8.4 8.4 0 0 0 2.2-1.3l2.5 1 2-3.5-2.1-1.6a8.9 8.9 0 0 0 .1-1.3z"/></svg></div>
+      <div class="profile-pic" title="Shopping Night">SN</div>
+    </div>
+  </nav>
+
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h1>Conversas</h1>
+      <div class="header-actions">
+        <button class="new-chat-btn" id="btnNovo" title="Criar usuário"><svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></button>
+      </div>
+    </div>
+    <div class="search-box">
+      <div class="search-input-wrap"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.8l-.3-.3a6.5 6.5 0 1 0-.7.7l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 1 1 4.5-4.5A4.5 4.5 0 0 1 9.5 14z"/></svg><input type="text" id="searchInput" placeholder="Pesquisar usuário"></div>
+    </div>
+    <div class="filters">
+      <button class="filter-chip active" data-filter="all">Tudo</button>
+      <button class="filter-chip" data-filter="unread" id="chipNao">Não lidas</button>
+      <button class="filter-chip" data-filter="online">Online</button>
+    </div>
+    <div class="chat-list" id="chatList"></div>
+  </aside>
+
+  <main class="chat-area" id="areaChat">
+    <div class="chat-header">
+      <div class="chat-header-left">
+        <div class="avatar" id="chatHeaderAvatar">SN</div>
+        <div class="chat-header-info"><h2 id="chatHeaderName">Shopping Night</h2><p id="chatHeaderStatus">Selecione uma conversa</p></div>
+      </div>
+      <div class="chat-header-right"><button class="icon-btn" id="btnRemover" title="Remover usuário" style="display:none"><svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></button></div>
+    </div>
+    <div class="messages" id="messagesContainer"><div class="vazio">Selecione um usuário à esquerda<br>para conversar.</div></div>
+    <div class="chat-input-bar">
+      <div class="chat-input-wrap"><input type="text" id="messageInput" maxlength="300" placeholder="Digite uma mensagem" disabled></div>
+      <button class="icon-btn" id="sendBtn" title="Enviar"><svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
+    </div>
+  </main>
+
+  <main id="areaPainel"><div class="pn-topo"><h2 id="pnTitulo"></h2><div id="pnAcoes"></div></div><div class="pn-corpo" id="pnCorpo"></div></main>
+</div>
+
+<!-- LOGIN -->
+<div class="ov on" id="loginOverlay"><div class="ov-box">
+  <h3>Painel Shopping Night</h3><p>Entre com o usuário e a senha do painel.</p>
+  <input type="text" id="lgUser" placeholder="Usuário" autocomplete="username">
+  <input type="password" id="lgPass" placeholder="Senha" autocomplete="current-password">
+  <div class="ov-erro" id="lgErro"></div>
+  <div class="ov-acoes"><button class="pn-btn" id="lgOk">Entrar</button></div>
+</div></div>
+
+<!-- CRIAR USUÁRIO -->
+<div class="ov" id="novoModal"><div class="ov-box" id="novoBox"></div></div>
+
+<!-- LOJA (pop-up) -->
+<div class="ov" id="lojaModal"><div class="loja-box">
+  <div class="loja-top"><span>Loja Shopping Night</span><button id="lojaFechar" title="Fechar">&times;</button></div>
+  <iframe id="lojaFrame" title="Loja"></iframe>
+</div></div>
+<div class="toast" id="toast"></div>
 
 <script>
-const $=id=>document.getElementById(id),I=n=>`<svg class="i"><use href="#${n}"/></svg>`;
-const NAV=[["dash","Painel Principal","home"],["vis","Visitantes em Tempo Real","users"],["cli","Cliques no Site","click"],["ses","Tempo de Sessão","clock"],["pag","Páginas Mais Acessadas","file"],["ori","Origem do Tráfego","chart"],["dev","Dispositivos","phone"],["loc","Localização","pin"],["rel","Relatórios","chart"],["cfg","Configurações","gear"],["ajd","Ajuda","help"]];
-const DEV=["Celular","Computador","Tablet"],ORI=["Google","WhatsApp","Instagram","Facebook","Direto"],COR=["#3b82f6","#22c55e","#ef4444","#a855f7","#f5b301"],DC=["#22c55e","#3b82f6","#f59e0b"];
-const rnd=n=>Math.floor(Math.random()*n),fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
-let cur="dash",bd=0,logs=[];
-const S={hours:Array(24).fill(0),clicks:0,share:0,pages:[],ori:[0,0,0,0,0],dev:[0,0,0],vis:[],orders:[],on:0,acc:0,tm:0};
-const tot=()=>S.acc,onl=()=>S.on,avg=()=>S.tm;
-function donut(a,labels,cols){const s=a.reduce((x,y)=>x+y,0)||1;let off=0;
- const seg=a.map((v,i)=>{const l=v/s*251.3,r=`<circle r="40" cx="60" cy="60" fill="none" stroke="${cols[i]}" stroke-width="18" stroke-dasharray="${l-1} ${251.3-l+1}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)"/>`;off+=l;return r}).join("");
- return `<div class="dn"><svg width="130" height="130" viewBox="0 0 120 120">${seg}<text x="60" y="58" fill="#fff" text-anchor="middle" font-size="14" font-weight="700">${tot()}</text><text x="60" y="72" fill="#8fa0c4" text-anchor="middle" font-size="8">Acessos</text></svg>
- <div class="lg">${labels.map((l,i)=>`<div><i style="background:${cols[i]}"></i>${l} <b>${(a[i]/s*100).toFixed(1)}%</b></div>`).join("")}</div></div>`}
-function linha(){const m=Math.max(1,...S.hours)*1.15,w=600,h=200,pt=S.hours.map((v,i)=>[30+i*(w-40)/23,h-10-v/m*(h-30)]);
- const d=pt.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" ");
- return `<svg viewBox="0 0 ${w} ${h+20}" width="100%"><defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b82f6" stop-opacity=".4"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></linearGradient></defs>
- ${[0,1,2,3].map(i=>`<line x1="30" x2="${w}" y1="${10+i*(h-30)/3}" y2="${10+i*(h-30)/3}" stroke="#1b2a4a"/>`).join("")}
- <path d="${d} L${w-10} ${h-10} L30 ${h-10}Z" fill="url(#gr)"/><path d="${d}" fill="none" stroke="#3b82f6" stroke-width="2.5"/>
- ${pt.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.500" fill="#60a5fa"><title>${i}:00 — ${S.hours[i]} acessos</title></circle>`).join("")}
- ${[0,6,12,18,23].map(i=>`<text x="${pt[i][0]}" y="${h+14}" fill="#8fa0c4" font-size="10" text-anchor="middle">${String(i).padStart(2,"0")}h</text>`).join("")}</svg>`}
-const vrow=(v,i)=>`<div class="rw">🇧🇷 <span style="flex:1"><b>${v.n}</b> · ${v.c}</span><span class="mut">${DEV[v.d]}</span><span class="${v.on?"on1":"mut"}">${v.on?"● Agora":"Offline"}</span><span data-vi="${i}">${fmt(v.t)}</span></div>`;
-const pg=(n=5)=>{const t=S.pages.reduce((a,p)=>a+p[1],0),o=[...S.pages].sort((a,b)=>b[1]-a[1]).slice(0,n);
- if(!o.length)return'<p class="mut">Sem dados ainda…</p>';return o.map((p,i)=>`<div class="rw"><span>${i+1}.</span><span style="width:130px">${p[0]}</span><div class="bar"><i style="width:${p[1]/o[0][1]*100}%"></i></div><b>${p[1]}</b><span class="on1">${(p[1]/t*100).toFixed(1)}%</span></div>`).join("")};
-const card=(t,ic,b)=>`<div class="cd"><h3>${I(ic)}${t}</h3>${b}</div>`;
-const V={
-dash:()=>`<div class="g4">
-<div class="k k1"><div class="ic">${I("users")}</div><div><small>Visitantes Online</small><b>${onl()}</b><small>Agora mesmo</small></div></div>
-<div class="k k2"><div class="ic">${I("eye")}</div><div><small>Total de Acessos</small><b>${tot()}</b><small>Hoje</small></div></div>
-<div class="k k3"><div class="ic">${I("click")}</div><div><small>Cliques no Site</small><b>${S.clicks}</b><small>Hoje</small></div></div>
-<div class="k k4"><div class="ic">${I("clock")}</div><div><small>Tempo Médio no Site</small><b>${fmt(avg())}</b><small>Hoje</small></div></div></div>
-<div class="r2">${card("Acessos nas Últimas 24 Horas","chart",linha())}${card("Visitantes em Tempo Real","pulse",S.vis.map(vrow).join(""))}</div>
-<div class="r3">${card("Páginas Mais Acessadas","file",pg())}${card("Origem do Tráfego","globe",donut(S.ori,ORI,COR))}${card("Dispositivos dos Visitantes","phone",donut(S.dev,["Celular","Computador","Tablet"],DC))}</div>`,
-vis:()=>card("Visitantes em Tempo Real","users",S.vis.map(vrow).join("")),
-cli:()=>card("Cliques no Site","click",`<p style="font-size:30px"><b>${S.clicks}</b> cliques</p><p class="mut">Link compartilhado: ${S.share} vezes</p><h3 style="margin-top:14px">Últimas ações</h3>${logs.slice(0,12).map(l=>`<div class="rw">${l}</div>`).join("")||"<p class=mut>Aguardando atividade…</p>"}`),
-ses:()=>card("Tempo de Sessão","clock",S.vis.map((v,i)=>`<div class="rw"><b style="flex:1">${v.n}</b><span data-vi="${i}">${fmt(v.t)}</span></div>`).join("")),
-pag:()=>card("Páginas Mais Acessadas","file",pg(8)),
-ori:()=>card("Origem do Tráfego","chart",donut(S.ori,ORI,COR)),
-dev:()=>card("Dispositivos","phone",donut(S.dev,DEV,DC)),
-loc:()=>card("Localização","pin",S.vis.map(v=>`<div class="rw"><b style="width:90px">${v.n}</b><span>${v.b}</span><span class="mut">${v.c}</span></div>`).join("")),
-rel:()=>card("Relatórios — pedidos pelo site","chart",S.orders.map(o=>`<div class="rw"><b style="width:90px">${o.u}</b><span style="flex:1">${o.p}</span><span class="on1">R$ ${o.v.toFixed(2).replace(".",",")}</span><span class="mut">${o.h}</span></div>`).join("")+`<p style="margin-top:10px">Total: <b>R$ ${S.orders.reduce((a,o)=>a+o.v,0).toFixed(2).replace(".",",")}</b></p>`),
-cfg:()=>card("Configurações","gear",`<div style="max-width:320px;display:grid;gap:10px"><label>Cor do fundo <input type="color" id="cb" value="#050b1a" oninput="document.documentElement.style.setProperty('--bg',this.value)"></label>
-<label>Fonte <select id="ft" onchange="document.documentElement.style.setProperty('--f',this.value)" style="width:100%;padding:8px;background:#050b1a;color:#fff;border:1px solid #1b2a4a;border-radius:8px"><option value="Inter,system-ui,Arial,sans-serif">Padrão</option><option value="Georgia,serif">Serifada</option><option value="'Courier New',monospace">Monoespaçada</option><option value="Verdana,sans-serif">Verdana</option></select></label>
-<button class="btn" style="background:#dc2626" onclick="sair()">Sair da conta</button></div>`),
-ajd:()=>card("Ajuda","help",`<p>Este painel é para vendas online. Para mais informações, entre em contato com <b>Anderson</b> pelo número <b>79130508</b>.</p>`)};
-function render(){$("v").innerHTML=V[cur]();$("nav").innerHTML=NAV.map(n=>`<a class="${n[0]==cur?"on":""}" onclick="go('${n[0]}')">${I(n[2])}${n[1]}</a>`).join("")}
-function go(id){cur=id;render();$("sb").classList.remove("o")}
-function pop(id){["pn","pf"].forEach(p=>$(p).classList.toggle("s",p==id&&!$(p).classList.contains("s")));if(id=="pn"){bd=0;$("bd").textContent=0}}
-const API="https://shopping-night-vendas-online.onrender.com";
-let tk=null;try{tk=sessionStorage.getItem("pn_tk")}catch(e){}
-function modal(){$("mb").innerHTML=`<h3 style="margin-bottom:10px">Configurações</h3><button class="btn" onclick="sair()">Sair da conta</button><button class="btn" onclick="novaConta()">Criar conta nova</button><button class="btn" style="background:#1b2a4a;color:#fff" onclick="fechar()">Fechar</button>`;$("ov").classList.add("s");if(innerWidth<900)$("sb").classList.toggle("o")}
-function fechar(){$("ov").classList.remove("s")}
-function novaConta(){$("mb").innerHTML=`<h3>Criar conta nova</h3><p class="mut" style="margin:10px 0">Novas contas serão liberadas quando o banco de dados for ligado.</p><button class="btn" onclick="fechar()">Ok</button>`}
-function login(msg=""){$("mb").innerHTML=`<h3>Entrar no painel</h3><p class="mut" style="color:#f87171">${msg}</p><input id="lu" placeholder="Usuário" autocomplete="username"><input id="lp" type="password" placeholder="Senha" autocomplete="current-password" onkeydown="if(event.key=='Enter')entrar()"><button class="btn" id="lb" onclick="entrar()">Entrar</button>`;$("ov").classList.add("s");pop()}
-async function entrar(){const b=$("lb");b.textContent="Conectando… (pode levar até 1 minuto)";b.disabled=true;
- try{const r=await fetch(API+"/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({usuario:$("lu").value,senha:$("lp").value})});const j=await r.json();
- if(!r.ok){login(j.erro||"Erro ao entrar.");return}
- tk=j.token;try{sessionStorage.setItem("pn_tk",tk)}catch(e){}fechar();carregar()}catch(e){login("Não foi possível conectar ao servidor. Tente de novo.")}}
-function sair(){pushCancelar();tk=null;try{sessionStorage.removeItem("pn_tk")}catch(e){}Object.assign(S,{vis:[],orders:[],pages:[],acc:0,on:0,clicks:0,tm:0,hours:Array(24).fill(0)});render();login()}
-let ac;function beep(){if(!$("som").checked)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.value=$("vol").value/400;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.15)}catch(e){}}
-// ---- Alertas push (Service Worker): avisam mesmo com o painel fechado ----
-function b64(v){const p="=".repeat((4-v.length%4)%4),r=atob((v+p).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from([...r].map(c=>c.charCodeAt(0)))}
-const pushOk=()=>"serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;
-async function pushInscrever(){
- const reg=await navigator.serviceWorker.register("sw.js");await navigator.serviceWorker.ready;
- const j=await (await fetch(API+"/api/push/chave")).json();if(!j.chave)throw new Error("sem chave");
- const key=b64(j.chave);let sub=await reg.pushManager.getSubscription();
- if(sub){const a=sub.options&&sub.options.applicationServerKey;if(!a||new Uint8Array(a).join()!=key.join()){await sub.unsubscribe();sub=null}}
- if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});
- const r=await fetch(API+"/api/push/admin",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+tk},body:JSON.stringify({subscription:sub.toJSON()})});
- if(!r.ok)throw new Error("falhou");
-}
-function pushStatus(){const i=$("pushinfo"),b=$("pushbtn");if(!pushOk()){i.textContent="Este navegador não permite alertas.";b.style.display="none";return}
- if(Notification.permission=="granted"){i.textContent="✅ Alertas ativos neste aparelho (o som é o do próprio aparelho).";b.style.display="none"}
- else if(Notification.permission=="denied"){i.textContent="Alertas bloqueados. Libere nas configurações do navegador.";b.style.display="none"}
- else i.textContent=""}
-async function alternarPush(){if(!pushOk())return pushStatus();
- try{const p=await Notification.requestPermission();if(p=="granted"){await pushInscrever();pushOk.feito=1}}catch(e){$("pushinfo").textContent="Não foi possível ativar agora. Tente de novo."}
- pushStatus()}
-async function pushCancelar(){try{const reg=await navigator.serviceWorker.getRegistration();const s=reg&&await reg.pushManager.getSubscription();
- if(s&&tk){fetch(API+"/api/push/admin/cancelar",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+tk},body:JSON.stringify({endpoint:s.endpoint})});await s.unsubscribe()}}catch(e){}}
-let ultId=0,primeira=true;
-async function carregar(){if(!tk)return;
- try{const r=await fetch(API+"/api/resumo",{headers:{Authorization:"Bearer "+tk}});
- if(r.status==401){login("Sessão expirada. Entre de novo.");return}
- const j=await r.json();
- S.on=j.online;S.acc=j.acessos;S.clicks=j.cliques;S.share=j.compartilhamentos;S.tm=j.tempoMedio;S.hours=j.horas.map(x=>x.v);
- S.vis=j.visitantes.map(v=>({n:v.nome,b:v.bairro||"—",c:[v.cidade,v.uf].filter(Boolean).join("-")||"Local não identificado",d:Math.max(0,DEV.indexOf(v.dispositivo)),on:v.online,t:v.tempo}));
- S.pages=j.produtos.map(p=>[p.nome,p.v]);
- S.ori=ORI.map(n=>(j.origens.find(o=>o.nome==n)||{v:0}).v);
- S.dev=DEV.map(n=>(j.dispositivos.find(o=>o.nome==n)||{v:0}).v);
- S.orders=j.pedidos.map(o=>({u:o.usuario,p:o.produto,v:o.valor,h:new Date(o.t).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}));
- logs=j.eventos.map(e=>new Date(e.t).toLocaleTimeString("pt-BR")+" — "+e.texto);
- const novos=j.eventos.filter(e=>e.id>ultId);
- if(!primeira&&novos.length){bd+=novos.length;$("bd").textContent=bd;beep()}
- primeira=false;if(j.eventos.length)ultId=Math.max(ultId,...j.eventos.map(e=>e.id));
- $("ev").innerHTML=logs.slice(0,4).join("<br>");
- $("up").textContent=new Date(j.atualizado).toLocaleString("pt-BR");render();
- if(pushOk()&&Notification.permission=="granted"&&!pushOk.feito){pushOk.feito=1;pushInscrever().catch(()=>{pushOk.feito=0})}}catch(e){$("up").textContent="Sem conexão com o servidor"}}
-// Economiza horas do Render: só atualiza com a aba aberta e com atividade (mouse, toque, teclado) nos últimos 60 segundos
-let ult=Date.now(),pausado=false,busy=false;
-const ativo=()=>!document.hidden&&Date.now()-ult<60000;
-async function atualizar(){if(busy)return;busy=true;try{await carregar()}finally{busy=false}}
-function acordar(){pausado=false;$("pz").style.display="none";if(tk)atualizar()}
-["mousemove","mousedown","keydown","touchstart","scroll","wheel"].forEach(e=>addEventListener(e,()=>{ult=Date.now();if(pausado)acordar()},{passive:true}));
-document.addEventListener("visibilitychange",()=>{if(!document.hidden){ult=Date.now();if(pausado)acordar()}});
-function iniciar(){render();pushStatus();if(tk)atualizar();else login();
- setInterval(()=>{if(!tk)return;if(ativo())atualizar();else if(!pausado){pausado=true;$("pz").style.display="inline"}},10000)}
-setInterval(()=>{S.vis.forEach(v=>{if(v.on)v.t++});document.querySelectorAll("[data-vi]").forEach(e=>e.textContent=fmt(S.vis[e.dataset.vi].t))},1000);
-function rel(){const o=ORI.map((x,i)=>`${x}: ${S.ori[i]}%`).join(" | "),d=DEV.map((x,i)=>`${x}: ${S.dev[i]}%`).join(" | ");
- const t=`RELATÓRIO — SHOPPING NIGHT\nGerado em: ${new Date().toLocaleString("pt-BR")}\nSite: https://shopping-night.vercel.app/\n\nVisitantes online: ${onl()}\nTotal de acessos: ${tot()}\nCliques: ${S.clicks}\nLinks compartilhados: ${S.share}\nTempo médio: ${fmt(avg())}\n\nVISITANTES\n${S.vis.map(v=>`- ${v.n} (${v.b}, ${v.c}) ${DEV[v.d]} ${fmt(v.t)}`).join("\n")}\n\nPRODUTOS MAIS VISTOS\n${[...S.pages].sort((a,b)=>b[1]-a[1]).map(p=>`- ${p[0]}: ${p[1]}`).join("\n")}\n\nORIGEM: ${o}\nDISPOSITIVOS: ${d}\n\nPEDIDOS\n${S.orders.map(x=>`- ${x.u}: ${x.p} — R$ ${x.v.toFixed(2)} (${x.h})`).join("\n")}\n\nATIVIDADE\n${logs.join("\n")||"-"}\n`;
- const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/plain;charset=utf-8"}));a.download="relatorio-shopping-night.txt";a.click()}
-iniciar();
-</script></body></html>
+(function () {
+  const API = 'https://shopping-night-vendas-online.onrender.com';
+  const LOJA_URL = 'https://shopping-night.vercel.app/loja.html';
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
+  const ICONE_LOJA = '<svg viewBox="0 0 24 24" style="width:26px;height:26px;fill:#fff"><path d="M20 4H4v2h16V4zm1 10v-2l-1-5H4l-1 5v2h1v6h10v-6h4v6h2v-6h1zm-9 4H6v-4h6v4z"/></svg>';
+
+  let tk = null; try { tk = sessionStorage.getItem('pn_tk'); } catch (e) {}
+  let usuarios = [], filtro = 'all', conversa = null, ultId = 0, jaCarregou = false, totalAnt = -1;
+  let resumo = null, ultEv = 0, primeiroResumo = true, view = 'chats', ultAtiv = Date.now(), pausado = false;
+  let somLigado = (localStorage.getItem('pn_som') || '1') === '1', volume = Number(localStorage.getItem('pn_vol') || 50);
+  const ativo = () => !document.hidden && Date.now() - ultAtiv < 60000;
+
+  // ---------- utilidades ----------
+  function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2600); }
+  const iniciais = (n) => n.trim().split(/\s+/).slice(0, 2).map((p) => p.charAt(0)).join('').toUpperCase() || '?';
+  const CORES = ['#6a1b9a', '#c2185b', '#00897b', '#5c6bc0', '#43a047', '#f57c00', '#455a64', '#8e24aa', '#1e88e5'];
+  const cor = (n) => { let h = 0; for (const c of n) h = (h * 31 + c.charCodeAt(0)) >>> 0; return CORES[h % CORES.length]; };
+  const hm = (iso) => new Date(iso).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  function quando(iso) {
+    const d = new Date(iso), h = new Date(), o = new Date(Date.now() - 864e5);
+    return d.toDateString() === h.toDateString() ? hm(iso) : d.toDateString() === o.toDateString() ? 'Ontem' : d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+  }
+  const dia = (iso) => { const d = new Date(iso), h = new Date(), o = new Date(Date.now() - 864e5); return d.toDateString() === h.toDateString() ? 'HOJE' : d.toDateString() === o.toDateString() ? 'ONTEM' : d.toLocaleDateString('pt-BR'); };
+  const mmss = (s) => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  const reais = (v) => 'R$ ' + Number(v).toFixed(2).replace('.', ',');
+  let ac;
+  function beep() {
+    if (!somLigado) return;
+    try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = 880; g.gain.value = volume / 400; o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + 0.15); } catch (e) {}
+  }
+  function avatar(c) {
+    const a = el('div', 'avatar' + (c.loja ? ' loja-av' : ''));
+    a.textContent = iniciais(c.nome); a.style.background = cor(c.nome);
+    if (c.online) { const p = el('span', 'online-dot'); a.appendChild(p); }
+    return a;
+  }
+
+  // ---------- servidor ----------
+  function sair(msg) { tk = null; try { sessionStorage.removeItem('pn_tk'); } catch (e) {} $('lgErro').textContent = msg || ''; $('loginOverlay').classList.add('on'); }
+  async function api(rota, corpo) {
+    try {
+      const r = await fetch(API + rota, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tk }, body: JSON.stringify(corpo || {}) });
+      if (r.status === 401) { sair('Sessão expirada. Entre de novo.'); return { ok: false, status: 401, dados: {} }; }
+      let dados = {}; try { dados = await r.json(); } catch (e) {}
+      return { ok: r.ok, status: r.status, dados: dados };
+    } catch (e) { return { ok: false, status: 0, dados: {} }; }
+  }
+  async function entrar() {
+    const b = $('lgOk'); b.disabled = true; b.textContent = 'Conectando… (pode levar 1 minuto)'; $('lgErro').textContent = '';
+    try {
+      const r = await fetch(API + '/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ usuario: $('lgUser').value, senha: $('lgPass').value }) });
+      const j = await r.json();
+      if (!r.ok) { $('lgErro').textContent = j.erro || 'Erro ao entrar.'; }
+      else { tk = j.token; try { sessionStorage.setItem('pn_tk', tk); } catch (e) {} $('loginOverlay').classList.remove('on'); $('lgPass').value = ''; iniciar(); }
+    } catch (e) { $('lgErro').textContent = 'Não foi possível conectar ao servidor. Tente de novo.'; }
+    b.disabled = false; b.textContent = 'Entrar';
+  }
+
+  // ---------- conversas ----------
+  async function carregarUsuarios() {
+    if (!tk) return;
+    const r = await api('/api/admin/app/usuarios'); if (!r.ok) return;
+    usuarios = r.dados.usuarios || [];
+    const total = r.dados.totalNaoLidas || 0;
+    if (totalAnt >= 0 && total > totalAnt) beep();
+    totalAnt = total;
+    const bg = $('badgeChats'); bg.textContent = total > 99 ? '99+' : total; bg.style.display = total ? 'flex' : 'none';
+    $('chipNao').textContent = total ? 'Não lidas ' + total : 'Não lidas';
+    desenharLista();
+  }
+  function desenharLista() {
+    const termo = $('searchInput').value.trim().toLowerCase(), caixa = $('chatList'); caixa.innerHTML = '';
+    let l = usuarios.filter((u) => u.nome.toLowerCase().includes(termo));
+    if (filtro === 'unread') l = l.filter((u) => u.naoLidas > 0);
+    if (filtro === 'online') l = l.filter((u) => u.online);
+    if (!l.length) { caixa.appendChild(el('div', 'pn-vazio', usuarios.length ? 'Nada por aqui.' : 'Ainda não há usuários no aplicativo. Use o botão + para criar um.')); return; }
+    l.forEach((u) => {
+      const it = el('div', 'chat-item' + (u.nome === conversa ? ' active' : ''));
+      it.appendChild(avatar(u));
+      const info = el('div', 'chat-info'), top = el('div', 'chat-top'), baixo = el('div', 'chat-bottom');
+      const nome = el('span', 'chat-name', u.nome); if (u.pendente) nome.appendChild(el('span', 'tag-pend', 'aguardando código'));
+      top.appendChild(nome); top.appendChild(el('span', 'chat-time', u.ultima ? quando(u.ultima.t) : ''));
+      baixo.appendChild(el('span', 'chat-preview', u.ultima ? (u.ultima.minha ? '✓✓ ' : '') + u.ultima.texto : (u.pendente ? 'Usuário criado por você' : 'Sem mensagens')));
+      if (u.naoLidas > 0) baixo.appendChild(el('span', 'unread-badge', u.naoLidas > 99 ? '99+' : u.naoLidas));
+      info.appendChild(top); info.appendChild(baixo); it.appendChild(info);
+      it.addEventListener('click', () => abrirConversa(u));
+      caixa.appendChild(it);
+    });
+  }
+  let diaAtual = '';
+  function abrirConversa(u) {
+    conversa = u.nome; ultId = 0; jaCarregou = false; diaAtual = '';
+    $('messagesContainer').innerHTML = '';
+    const av = $('chatHeaderAvatar'); av.textContent = iniciais(u.nome); av.style.background = cor(u.nome);
+    $('chatHeaderName').textContent = u.nome;
+    $('chatHeaderStatus').textContent = u.pendente ? 'ainda não entrou no aplicativo' : (u.online ? 'online' : 'offline');
+    $('btnRemover').style.display = 'flex'; $('messageInput').disabled = false; $('messageInput').focus();
+    desenharLista(); carregarMsgs();
+  }
+  async function carregarMsgs() {
+    if (!conversa) return;
+    const com = conversa, r = await api('/api/admin/app/mensagens', { com: com, depois: ultId });
+    if (!r.ok || com !== conversa) return;
+    const primeira = !jaCarregou; jaCarregou = true;
+    const novas = r.dados.mensagens || []; if (!novas.length) return;
+    const caixa = $('messagesContainer');
+    novas.forEach((m) => {
+      const d = dia(m.t); if (d !== diaAtual) { diaAtual = d; caixa.appendChild(el('div', 'date-divider', d)); }
+      const minha = m.de === 'Shopping Night', e = el('div', 'msg ' + (minha ? 'out' : 'in'));
+      e.appendChild(document.createTextNode(m.texto)); e.appendChild(el('span', 'msg-meta', hm(m.t) + (minha ? '  ✓✓' : '')));
+      caixa.appendChild(e); ultId = Math.max(ultId, m.id);
+    });
+    if (!primeira && novas.some((m) => m.de !== 'Shopping Night')) beep();
+    caixa.scrollTop = caixa.scrollHeight;
+    carregarUsuarios();
+  }
+  async function enviar() {
+    const c = $('messageInput'), t = c.value.trim(); if (!t || !conversa) return;
+    c.value = '';
+    const r = await api('/api/admin/app/enviar', { para: conversa, texto: t });
+    if (!r.ok) { c.value = t; toast(r.dados.erro || 'Não foi possível enviar.'); return; }
+    carregarMsgs();
+  }
+
+  // ---------- criar / remover usuário ----------
+  function abrirNovo() {
+    const b = $('novoBox'); b.innerHTML = '';
+    b.appendChild(el('h3', '', 'Criar usuário'));
+    b.appendChild(el('p', '', 'Crie um usuário para uma pessoa. Ela entra no aplicativo com o nome e o código de acesso que você vai receber aqui.'));
+    const inp = el('input'); inp.placeholder = 'Nome do usuário'; inp.maxLength = 20; b.appendChild(inp);
+    const er = el('div', 'ov-erro'); b.appendChild(er);
+    const ac = el('div', 'ov-acoes'), cancelar = el('button', 'pn-btn sec', 'Cancelar'), criar = el('button', 'pn-btn', 'Criar');
+    ac.appendChild(cancelar); ac.appendChild(criar); b.appendChild(ac);
+    cancelar.onclick = () => $('novoModal').classList.remove('on');
+    const ir = async () => {
+      const r = await api('/api/admin/app/criar', { nome: inp.value.trim() });
+      if (!r.ok) { er.textContent = r.dados.erro || 'Não foi possível criar.'; return; }
+      b.innerHTML = '';
+      b.appendChild(el('h3', '', 'Usuário criado'));
+      b.appendChild(el('p', '', 'Passe este código para ' + r.dados.nome + '. No aplicativo ela toca em "Tenho um código", digita o nome e o código.'));
+      b.appendChild(el('div', 'codigo', r.dados.codigo));
+      const ok = el('button', 'pn-btn', 'Pronto'); const a2 = el('div', 'ov-acoes'); a2.appendChild(ok); b.appendChild(a2);
+      ok.onclick = () => $('novoModal').classList.remove('on');
+      carregarUsuarios();
+    };
+    criar.onclick = ir; inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') ir(); });
+    $('novoModal').classList.add('on'); setTimeout(() => inp.focus(), 50);
+  }
+  async function remover() {
+    if (!conversa || !confirm('Remover o usuário ' + conversa + '? As conversas dele deixam de aparecer.')) return;
+    await api('/api/admin/app/remover', { nome: conversa });
+    conversa = null; $('messagesContainer').innerHTML = ''; $('messagesContainer').appendChild(el('div', 'vazio', 'Usuário removido.'));
+    $('chatHeaderName').textContent = 'Shopping Night'; $('chatHeaderStatus').textContent = 'Selecione uma conversa';
+    $('btnRemover').style.display = 'none'; $('messageInput').disabled = true; carregarUsuarios();
+  }
+
+  // ---------- visitantes / estatísticas / pedidos / configurações ----------
+  async function carregarResumo() {
+    if (!tk) return;
+    try {
+      const r = await fetch(API + '/api/resumo', { headers: { Authorization: 'Bearer ' + tk } });
+      if (r.status === 401) { sair('Sessão expirada. Entre de novo.'); return; }
+      resumo = await r.json();
+    } catch (e) { return; }
+    const novos = (resumo.eventos || []).filter((e) => e.id > ultEv && !/mensagem/.test(e.texto));
+    if (!primeiroResumo && novos.length) { beep(); toast(novos[0].texto); }
+    primeiroResumo = false;
+    if (resumo.eventos && resumo.eventos.length) ultEv = Math.max(ultEv, ...resumo.eventos.map((e) => e.id));
+    const bv = $('badgeVis'); bv.textContent = resumo.online; bv.style.display = resumo.online ? 'flex' : 'none';
+    if (view !== 'chats') desenharPainel();
+  }
+  function cartao(rot, val) { const c = el('div', 'pn-card'); c.appendChild(el('small', '', rot)); c.appendChild(el('b', '', val)); return c; }
+  function secao(titulo) { const s = el('div', 'pn-sec'); s.appendChild(el('h3', '', titulo)); return s; }
+  function barras(lista, total) {
+    const s = el('div');
+    lista.forEach((x) => { const l = el('div', 'pn-lin'); l.appendChild(el('span', 'grow', x.nome)); const b = el('div', 'pn-barra'), i = el('i'); i.style.width = (total ? x.v / total * 100 : 0) + '%'; b.appendChild(i); l.appendChild(b); l.appendChild(el('b', '', String(x.v))); s.appendChild(l); });
+    if (!lista.length) s.appendChild(el('div', 'pn-vazio', 'Sem dados ainda.'));
+    return s;
+  }
+  function desenharPainel() {
+    const t = $('pnTitulo'), c = $('pnCorpo'), a = $('pnAcoes'); c.innerHTML = ''; a.innerHTML = '';
+    const R = resumo;
+    if (view === 'config') {
+      t.textContent = 'Configurações';
+      const s = secao('Aparência e avisos');
+      const linha = (rot, sub, btnTxt, fn) => { const l = el('div', 'pn-lin'); const g = el('div', 'grow'); g.appendChild(el('div', '', rot)); g.appendChild(el('small', '', sub)); l.appendChild(g); const b = el('button', 'pn-btn sec', btnTxt); b.onclick = fn; l.appendChild(b); s.appendChild(l); };
+      linha('Tema escuro', document.body.classList.contains('dark') ? 'Ligado' : 'Desligado', 'Alternar', () => { document.body.classList.toggle('dark'); localStorage.setItem('pn_tema', document.body.classList.contains('dark') ? '1' : ''); desenharPainel(); });
+      linha('Som das notificações', somLigado ? 'Ligado (volume ' + volume + '%)' : 'Desligado', somLigado ? 'Desligar' : 'Ligar', () => { somLigado = !somLigado; localStorage.setItem('pn_som', somLigado ? '1' : '0'); desenharPainel(); });
+      linha('Volume do som', volume + '%', 'Mudar', () => { volume = volume >= 100 ? 20 : volume + 20; localStorage.setItem('pn_vol', volume); beep(); desenharPainel(); });
+      linha('Alertas com o painel fechado', !pushOk() ? 'Este navegador não permite' : (Notification.permission === 'granted' ? 'Ativos neste aparelho' : 'Avisam mensagens e visitas, com som do aparelho'), 'Ativar', ativarPush);
+      linha('Conta do painel', 'Sair deste painel', 'Sair', () => sair());
+      c.appendChild(s); return;
+    }
+    if (!R) { c.appendChild(el('div', 'pn-vazio', 'Carregando dados…')); return; }
+    if (view === 'visitantes') {
+      t.textContent = 'Visitantes no site';
+      const s = secao('Quem está no site agora e recentemente (' + R.online + ' online)');
+      (R.visitantes || []).forEach((v) => {
+        const l = el('div', 'pn-lin'); const av = avatar({ nome: v.nome, online: v.online }); l.appendChild(av);
+        const g = el('div', 'grow'); g.appendChild(el('div', '', v.nome)); g.appendChild(el('small', '', [v.bairro, [v.cidade, v.uf].filter(Boolean).join('-') || 'local não identificado', v.dispositivo, v.origem].filter(Boolean).join(' · ')));
+        l.appendChild(g); l.appendChild(el('span', v.online ? 'pn-ok' : '', v.online ? 'agora · ' + mmss(v.tempo) : mmss(v.tempo))); s.appendChild(l);
+      });
+      if (!(R.visitantes || []).length) s.appendChild(el('div', 'pn-vazio', 'Ninguém visitou o site ainda.'));
+      c.appendChild(s); return;
+    }
+    if (view === 'stats') {
+      t.textContent = 'Estatísticas';
+      const g = el('div', 'pn-grid'); g.appendChild(cartao('Visitantes online', R.online)); g.appendChild(cartao('Acessos (24 h)', R.acessos)); g.appendChild(cartao('Cliques', R.cliques)); g.appendChild(cartao('Tempo médio', mmss(R.tempoMedio))); c.appendChild(g);
+      const gr = secao('Acessos nas últimas 24 horas'), ch = el('div', 'pn-chart'), mx = Math.max(1, ...R.horas.map((h) => h.v));
+      R.horas.forEach((h) => { const b = el('div'); b.style.height = Math.max(2, h.v / mx * 100) + '%'; b.title = h.h + 'h: ' + h.v; ch.appendChild(b); }); gr.appendChild(ch);
+      const lab = el('div', 'pn-chart-lab'); lab.appendChild(el('span', '', R.horas[0].h + 'h')); lab.appendChild(el('span', '', R.horas[12].h + 'h')); lab.appendChild(el('span', '', 'agora')); gr.appendChild(lab); c.appendChild(gr);
+      const p = secao('Produtos mais vistos'); p.appendChild(barras(R.produtos, Math.max(1, ...R.produtos.map((x) => x.v)))); c.appendChild(p);
+      const o = secao('Origem do tráfego'); o.appendChild(barras(R.origens, R.acessos)); c.appendChild(o);
+      const d = secao('Dispositivos'); d.appendChild(barras(R.dispositivos, R.acessos)); c.appendChild(d); return;
+    }
+    if (view === 'pedidos') {
+      t.textContent = 'Pedidos';
+      const b = el('button', 'pn-btn', 'Gerar relatório'); b.onclick = relatorio; a.appendChild(b);
+      const s = secao('Pedidos enviados pelo site (total ' + reais((R.pedidos || []).reduce((x, p) => x + p.valor, 0)) + ')');
+      (R.pedidos || []).forEach((p) => { const l = el('div', 'pn-lin'); const g = el('div', 'grow'); g.appendChild(el('div', '', p.usuario + ' — ' + p.produto)); g.appendChild(el('small', '', new Date(p.t).toLocaleString('pt-BR'))); l.appendChild(g); l.appendChild(el('b', 'pn-ok', reais(p.valor))); s.appendChild(l); });
+      if (!(R.pedidos || []).length) s.appendChild(el('div', 'pn-vazio', 'Nenhum pedido ainda.'));
+      c.appendChild(s);
+      const at = secao('Atividade recente'); (R.eventos || []).slice(0, 15).forEach((e) => { const l = el('div', 'pn-lin'); l.appendChild(el('span', 'grow', e.texto)); l.appendChild(el('small', '', hm(e.t))); at.appendChild(l); }); c.appendChild(at);
+    }
+  }
+  function relatorio() {
+    const R = resumo; if (!R) return;
+    const t = 'RELATÓRIO — SHOPPING NIGHT\nGerado em: ' + new Date().toLocaleString('pt-BR') + '\n\nVisitantes online: ' + R.online + '\nAcessos (24 h): ' + R.acessos + '\nCliques: ' + R.cliques + '\nTempo médio: ' + mmss(R.tempoMedio) +
+      '\n\nPRODUTOS MAIS VISTOS\n' + R.produtos.map((p) => '- ' + p.nome + ': ' + p.v).join('\n') + '\n\nORIGEM\n' + R.origens.map((o) => '- ' + o.nome + ': ' + o.v).join('\n') + '\n\nDISPOSITIVOS\n' + R.dispositivos.map((o) => '- ' + o.nome + ': ' + o.v).join('\n') +
+      '\n\nPEDIDOS\n' + (R.pedidos.map((p) => '- ' + p.usuario + ': ' + p.produto + ' — ' + reais(p.valor)).join('\n') || '-') + '\n\nATIVIDADE\n' + R.eventos.map((e) => hm(e.t) + ' — ' + e.texto).join('\n') + '\n';
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], { type: 'text/plain;charset=utf-8' })); a.download = 'relatorio-shopping-night.txt'; a.click();
+  }
+
+  // ---------- alertas (Service Worker + Web Push) ----------
+  const pushOk = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  function b64(v) { const p = '='.repeat((4 - v.length % 4) % 4), r = atob((v + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from([...r].map((c) => c.charCodeAt(0))); }
+  async function inscreverPush() {
+    const reg = await navigator.serviceWorker.register('sw.js'); await navigator.serviceWorker.ready;
+    const j = await (await fetch(API + '/api/push/chave')).json(); if (!j.chave) throw new Error('sem chave');
+    const key = b64(j.chave); let sub = await reg.pushManager.getSubscription();
+    if (sub) { const a = sub.options && sub.options.applicationServerKey; if (!a || new Uint8Array(a).join() !== key.join()) { await sub.unsubscribe(); sub = null; } }
+    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+    const r = await fetch(API + '/api/push/admin', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tk }, body: JSON.stringify({ subscription: sub.toJSON() }) });
+    if (!r.ok) throw new Error('falhou');
+  }
+  async function ativarPush() {
+    if (!pushOk()) return toast('Este navegador não permite alertas.');
+    try { if ((await Notification.requestPermission()) === 'granted') { await inscreverPush(); toast('Alertas ativados.'); } } catch (e) { toast('Não foi possível ativar agora.'); }
+    desenharPainel();
+  }
+
+  // ---------- navegação e eventos ----------
+  function irPara(v) {
+    view = v;
+    document.querySelectorAll('.nav-icon[data-v]').forEach((n) => n.classList.toggle('active', n.dataset.v === v));
+    $('app').classList.toggle('v-painel', v !== 'chats');
+    if (v !== 'chats') desenharPainel();
+  }
+  document.querySelectorAll('.nav-icon[data-v]').forEach((n) => n.addEventListener('click', () => { irPara(n.dataset.v); if (tk && n.dataset.v !== 'chats') carregarResumo(); }));
+  $('btnLoja').addEventListener('click', () => { const f = $('lojaFrame'); if (!f.src) f.src = LOJA_URL; $('lojaModal').classList.add('on'); });
+  $('lojaFechar').addEventListener('click', () => $('lojaModal').classList.remove('on'));
+  $('lojaModal').addEventListener('click', (e) => { if (e.target.id === 'lojaModal') $('lojaModal').classList.remove('on'); });
+  $('btnNovo').addEventListener('click', abrirNovo);
+  $('btnRemover').addEventListener('click', remover);
+  $('searchInput').addEventListener('input', desenharLista);
+  document.querySelectorAll('.filter-chip').forEach((c) => c.addEventListener('click', () => { document.querySelectorAll('.filter-chip').forEach((x) => x.classList.remove('active')); c.classList.add('active'); filtro = c.dataset.filter; desenharLista(); }));
+  $('sendBtn').addEventListener('click', enviar);
+  $('messageInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') enviar(); });
+  $('lgOk').addEventListener('click', entrar);
+  $('lgPass').addEventListener('keydown', (e) => { if (e.key === 'Enter') entrar(); });
+  ['mousemove', 'mousedown', 'keydown', 'touchstart', 'wheel'].forEach((ev) => window.addEventListener(ev, () => { ultAtiv = Date.now(); if (pausado && tk) { pausado = false; atualizarTudo(); } }, { passive: true }));
+  if (localStorage.getItem('pn_tema')) document.body.classList.add('dark');
+
+  function atualizarTudo() { carregarUsuarios(); carregarResumo(); if (conversa) carregarMsgs(); }
+  function iniciar() {
+    atualizarTudo();
+    if (pushOk() && Notification.permission === 'granted') inscreverPush().catch(() => {});
+  }
+  // só atualiza com a aba aberta e em uso (gasta menos horas do servidor)
+  setInterval(() => { if (!tk) return; if (!ativo()) { pausado = true; return; } if (conversa) carregarMsgs(); }, 3000);
+  setInterval(() => { if (!tk || !ativo()) return; carregarUsuarios(); }, 6000);
+  setInterval(() => { if (!tk || !ativo()) return; carregarResumo(); }, 10000);
+
+  if (tk) { $('loginOverlay').classList.remove('on'); iniciar(); }
+})();
+</script>
+</body>
+</html>
