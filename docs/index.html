@@ -617,8 +617,16 @@
         else { tk = j.token; try { sessionStorage.setItem('pn_tk', tk); } catch (e) {} $('loginOverlay').classList.remove('on'); $('lgPass').value = ''; iniciar(); }
       } catch (e) { if (i < TENTATIVAS) await espera(9000); }
     }
-    if (!feito) $('lgErro').textContent = 'Não foi possível conectar. Confira se o servidor está "Live" no Render e abra o painel por https://shopping-night-vendas-online.onrender.com/painel/';
+    if (!feito) { b.textContent = 'Verificando…'; $('lgErro').textContent = await diagnosticar(); }
     b.disabled = false; b.textContent = 'Entrar';
+  }
+  // Descobre por que não conectou: servidor fora do ar ou servidor recusando o endereço em que o painel foi aberto
+  async function diagnosticar() {
+    let alcanca = false;
+    try { await fetch(API + '/', { mode: 'no-cors', cache: 'no-store' }); alcanca = true; } catch (e) {}
+    if (!alcanca) return 'O servidor não respondeu. No Render, confira se ele está "Live" (verde) e tente de novo em 1 minuto.';
+    if (location.origin === API) return 'O servidor respondeu, mas de um jeito inesperado. Atualize a página com Ctrl + F5 e tente de novo.';
+    return 'O servidor está no ar, mas recusa este endereço: ' + location.origin + ' — No Render, em Environment, coloque esse endereço em ALLOWED_ORIGINS (sem barra no final), separado por vírgula dos outros. Ou abra o painel por ' + API + '/painel/';
   }
 
   // ---------- conversas ----------
