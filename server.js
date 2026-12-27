@@ -285,7 +285,7 @@ app.post('/api/chat/sair', (req, res) => {
 app.post('/api/chat/usuarios', (req, res) => {
   const eu = chatAuth(req, res, false); if (!eu) return;
   const n = agora();
-  const lista = [...chatUsers.values()].filter(u => u !== eu && !u.pendente).map(u => ({
+  const lista = [...chatUsers.values()].filter(u => u !== eu && !u.pendente && u.admin).map(u => ({
     nome: u.nome,
     loja: !!u.admin,
     online: n - u.ultimo < 60000 || [...sessoes.values()].some(s => s.nome && chave(s.nome) === chave(u.nome) && n - s.ultimo < 30000),
@@ -307,7 +307,7 @@ app.post('/api/chat/novas', (req, res) => {
 app.post('/api/chat/mensagens', (req, res) => {
   const eu = chatAuth(req, res, false); if (!eu) return;
   const outro = chatUsers.get(chave(txt(req.body.com, 30)));
-  if (!outro) return res.json({ mensagens: [], existe: false });
+  if (!outro || !outro.admin) return res.json({ mensagens: [], existe: false });
   const c = conversa(eu.nome, outro.nome), depois = Number(req.body.depois) || 0;
   const todas = chatMsgs.get(c) || [];
   const novas = todas.filter(m => m.id > depois).slice(-100);
@@ -321,6 +321,7 @@ app.post('/api/chat/enviar', (req, res) => {
   const outro = chatUsers.get(chave(txt(req.body.para, 30)));
   const texto = txt(req.body.texto, 300);
   if (!outro || outro === eu) return res.status(404).json({ erro: 'Usuário não encontrado.' });
+  if (!outro.admin) return res.status(403).json({ erro: 'Você só pode conversar com a loja.' });
   if (!texto) return res.status(400).json({ erro: 'Mensagem vazia.' });
   const c = conversa(eu.nome, outro.nome), lista = chatMsgs.get(c) || [];
   lista.push({ id: proxId++, de: eu.nome, para: outro.nome, texto, t: new Date().toISOString() });
