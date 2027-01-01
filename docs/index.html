@@ -467,6 +467,15 @@
   .ov-box p { font-size: 13px; color: var(--text-secondary); margin-bottom: 14px; line-height: 1.4; }
   .ov-box input { width: 100%; padding: 12px 14px; margin-bottom: 10px; border: 1px solid var(--border-color); border-radius: 10px; background: var(--bg-sidebar); color: var(--text-primary); font-size: 15px; outline: none; }
   .ov-box input:focus { border-color: var(--green); }
+  .ov-x { position: absolute; top: 10px; right: 12px; width: 34px; height: 34px; border: none; border-radius: 50%; background: var(--bg-sidebar); color: var(--text-primary); font-size: 22px; line-height: 1; cursor: pointer; }
+  .ov-x:hover { background: var(--border-color); }
+  .det-lin { padding: 9px 0; border-top: 1px solid var(--border-color); font-size: 14px; }
+  .det-lin small { display: block; color: var(--text-secondary); font-size: 12px; margin-bottom: 2px; }
+  .det-lin div { white-space: pre-line; word-break: break-word; }
+  .det-lin a { color: var(--green-dark); font-weight: 600; }
+  .pn-lin.clic { cursor: pointer; }
+  .pn-lin.clic:hover { background: var(--bg-header); }
+  .tag-novo { font-size: 11px; color: #fff; background: #25d366; border-radius: 8px; padding: 1px 7px; margin-left: 6px; }
   .ov-erro { color: #d93025; font-size: 13px; min-height: 18px; margin-bottom: 8px; }
   .ov-acoes { display: flex; gap: 10px; justify-content: flex-end; margin-top: 6px; }
   .codigo { font-size: 34px; letter-spacing: 6px; font-weight: 700; text-align: center; color: var(--green); background: var(--bg-sidebar); border-radius: 10px; padding: 12px; margin: 8px 0 12px; user-select: all; }
@@ -488,6 +497,7 @@
       <div class="nav-icon" data-v="visitantes" title="Visitantes no site"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg><span class="badge" id="badgeVis" style="display:none">0</span></div>
       <div class="nav-icon" data-v="stats" title="Estatísticas"><svg viewBox="0 0 24 24"><path d="M5 9.2h3V19H5V9.2zM10.6 5h2.8v14h-2.8V5zm5.6 8H19v6h-2.8v-6z"/></svg></div>
       <div class="nav-icon" data-v="pedidos" title="Pedidos"><svg viewBox="0 0 24 24"><path d="M18 6h-2c0-2.21-1.79-4-4-4S8 3.79 8 6H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6-2c1.1 0 2 .9 2 2h-4c0-1.1.9-2 2-2zm6 16H6V8h2v2c0 .55.45 1 1 1s1-.45 1-1V8h4v2c0 .55.45 1 1 1s1-.45 1-1V8h2v12z"/></svg></div>
+      <div class="nav-icon" data-v="recebidos" title="Pedidos recebidos (enviados pelo formulário)"><svg viewBox="0 0 24 24"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg><span class="badge" id="badgePed" style="display:none">0</span></div>
     </div>
     <div class="nav-bottom">
       <div class="nav-icon" id="btnLoja" title="Abrir a loja"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></div>
@@ -541,6 +551,9 @@
   <div class="ov-acoes"><button class="pn-btn" id="lgOk">Entrar</button></div>
 </div></div>
 
+<!-- DETALHES DO PEDIDO -->
+<div class="ov" id="pedModal"><div class="ov-box" id="pedBox" style="position:relative"></div></div>
+
 <!-- CRIAR USUÁRIO -->
 <div class="ov" id="novoModal"><div class="ov-box" id="novoBox"></div></div>
 
@@ -561,6 +574,7 @@
 
   let tk = null; try { tk = sessionStorage.getItem('pn_tk'); } catch (e) {}
   let usuarios = [], filtro = 'all', conversa = null, ultId = 0, jaCarregou = false, totalAnt = -1;
+  let pedidosRec = [], ultPedId = 0, primeiroPed = true;
   let resumo = null, ultEv = 0, primeiroResumo = true, view = 'chats', ultAtiv = Date.now(), pausado = false;
   let somLigado = (localStorage.getItem('pn_som') || '1') === '1', volume = Number(localStorage.getItem('pn_vol') || 50);
   const ativo = () => !document.hidden && Date.now() - ultAtiv < 60000;
@@ -735,7 +749,7 @@
       if (r.status === 401) { sair('Sessão expirada. Entre de novo.'); return; }
       resumo = await r.json();
     } catch (e) { return; }
-    const novos = (resumo.eventos || []).filter((e) => e.id > ultEv && !/mensagem/.test(e.texto));
+    const novos = (resumo.eventos || []).filter((e) => e.id > ultEv && !/mensagem|pedido para a loja/.test(e.texto));
     if (!primeiroResumo && novos.length) { beep(); toast(novos[0].texto); }
     primeiroResumo = false;
     if (resumo.eventos && resumo.eventos.length) ultEv = Math.max(ultEv, ...resumo.eventos.map((e) => e.id));
@@ -762,6 +776,21 @@
       linha('Volume do som', volume + '%', 'Mudar', () => { volume = volume >= 100 ? 20 : volume + 20; localStorage.setItem('pn_vol', volume); beep(); desenharPainel(); });
       linha('Alertas com o painel fechado', !pushOk() ? 'Este navegador não permite' : (Notification.permission === 'granted' ? 'Ativos neste aparelho' : 'Avisam mensagens e visitas, com som do aparelho'), 'Ativar', ativarPush);
       linha('Conta do painel', 'Sair deste painel', 'Sair', () => sair());
+      c.appendChild(s); return;
+    }
+    if (view === 'recebidos') {
+      t.textContent = 'Pedidos recebidos';
+      const s = secao('Pedidos enviados pelos clientes pelo formulário (' + pedidosRec.length + ')');
+      pedidosRec.forEach((p) => {
+        const l = el('div', 'pn-lin clic');
+        l.appendChild(avatar({ nome: p.nome, online: false }));
+        const g = el('div', 'grow'), n = el('div', '', p.nome); if (!p.visto) n.appendChild(el('span', 'tag-novo', 'NOVO'));
+        g.appendChild(n); g.appendChild(el('small', '', p.produto.split('\n')[0] + ' · ' + new Date(p.t).toLocaleString('pt-BR')));
+        l.appendChild(g); l.appendChild(el('b', 'pn-ok', reais(p.valor)));
+        l.addEventListener('click', () => abrirPedido(p));
+        s.appendChild(l);
+      });
+      if (!pedidosRec.length) s.appendChild(el('div', 'pn-vazio', 'Nenhum pedido recebido ainda.'));
       c.appendChild(s); return;
     }
     if (!R) { c.appendChild(el('div', 'pn-vazio', 'Carregando dados…')); return; }
@@ -804,6 +833,40 @@
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], { type: 'text/plain;charset=utf-8' })); a.download = 'relatorio-shopping-night.txt'; a.click();
   }
 
+  // ---------- pedidos enviados pelo formulário ----------
+  async function carregarPedidosRec() {
+    if (!tk) return;
+    const r = await api('/api/admin/pedidos'); if (!r.ok) return;
+    pedidosRec = r.dados.pedidos || [];
+    const novos = pedidosRec.filter((p) => p.id > ultPedId);
+    if (!primeiroPed && novos.length) { beep(); toast('Novo pedido de ' + novos[0].nome); }
+    primeiroPed = false;
+    if (pedidosRec.length) ultPedId = Math.max(ultPedId, ...pedidosRec.map((p) => p.id));
+    atualizarBadgePed();
+    if (view === 'recebidos') desenharPainel();
+  }
+  function atualizarBadgePed() {
+    const n = pedidosRec.filter((p) => !p.visto).length, b = $('badgePed');
+    b.textContent = n > 99 ? '99+' : n; b.style.display = n ? 'flex' : 'none';
+  }
+  function abrirPedido(p) {
+    const b = $('pedBox'); b.innerHTML = '';
+    const x = el('button', 'ov-x', '×'); x.title = 'Fechar'; x.onclick = () => $('pedModal').classList.remove('on'); b.appendChild(x);
+    b.appendChild(el('h3', '', 'Pedido #' + p.id));
+    b.appendChild(el('p', '', 'Recebido em ' + new Date(p.t).toLocaleString('pt-BR')));
+    const lin = (rot, val) => { const d = el('div', 'det-lin'); d.appendChild(el('small', '', rot)); d.appendChild(el('div', '', val)); b.appendChild(d); return d; };
+    lin('Nome completo', p.nome); lin('Usuário no site', p.usuario || '—'); lin('Endereço', p.endereco); lin('Forma de pagamento', p.pagamento);
+    let dig = p.whatsapp.replace(/\D/g, ''); if (dig.length <= 11) dig = '55' + dig;
+    const w = lin('WhatsApp', ''); const a = el('a', '', p.whatsapp); a.href = 'https://wa.me/' + dig; a.target = '_blank'; a.rel = 'noopener'; w.lastChild.appendChild(a);
+    lin('Produto(s)', p.produto); lin('Valor', reais(p.valor));
+    const ac = el('div', 'ov-acoes'), rem = el('button', 'pn-btn perigo', 'Remover pedido'), fim = el('button', 'pn-btn sec', 'Fechar');
+    ac.appendChild(rem); ac.appendChild(fim); b.appendChild(ac);
+    fim.onclick = () => $('pedModal').classList.remove('on');
+    rem.onclick = async () => { if (!confirm('Remover este pedido?')) return; await api('/api/admin/pedidos/remover', { id: p.id }); $('pedModal').classList.remove('on'); carregarPedidosRec(); };
+    $('pedModal').classList.add('on');
+    if (!p.visto) { p.visto = true; atualizarBadgePed(); api('/api/admin/pedidos/ver', { id: p.id }); if (view === 'recebidos') desenharPainel(); }
+  }
+
   // ---------- alertas (Service Worker + Web Push) ----------
   const pushOk = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
   function b64(v) { const p = '='.repeat((4 - v.length % 4) % 4), r = atob((v + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from([...r].map((c) => c.charCodeAt(0))); }
@@ -829,7 +892,8 @@
     $('app').classList.toggle('v-painel', v !== 'chats');
     if (v !== 'chats') desenharPainel();
   }
-  document.querySelectorAll('.nav-icon[data-v]').forEach((n) => n.addEventListener('click', () => { irPara(n.dataset.v); if (tk && n.dataset.v !== 'chats') carregarResumo(); }));
+  document.querySelectorAll('.nav-icon[data-v]').forEach((n) => n.addEventListener('click', () => { irPara(n.dataset.v); if (tk && n.dataset.v === 'recebidos') carregarPedidosRec(); else if (tk && n.dataset.v !== 'chats') carregarResumo(); }));
+  $('pedModal').addEventListener('click', (e) => { if (e.target.id === 'pedModal') $('pedModal').classList.remove('on'); });
   $('btnLoja').addEventListener('click', () => { const f = $('lojaFrame'); if (!f.src) f.src = LOJA_URL; $('lojaModal').classList.add('on'); });
   $('lojaFechar').addEventListener('click', () => $('lojaModal').classList.remove('on'));
   $('lojaModal').addEventListener('click', (e) => { if (e.target.id === 'lojaModal') $('lojaModal').classList.remove('on'); });
@@ -844,7 +908,7 @@
   ['mousemove', 'mousedown', 'keydown', 'touchstart', 'wheel'].forEach((ev) => window.addEventListener(ev, () => { ultAtiv = Date.now(); if (pausado && tk) { pausado = false; atualizarTudo(); } }, { passive: true }));
   if (localStorage.getItem('pn_tema')) document.body.classList.add('dark');
 
-  function atualizarTudo() { carregarUsuarios(); carregarResumo(); if (conversa) carregarMsgs(); }
+  function atualizarTudo() { carregarUsuarios(); carregarResumo(); carregarPedidosRec(); if (conversa) carregarMsgs(); }
   function iniciar() {
     atualizarTudo();
     if (pushOk() && Notification.permission === 'granted') inscreverPush().catch(() => {});
@@ -852,7 +916,7 @@
   // só atualiza com a aba aberta e em uso (gasta menos horas do servidor)
   setInterval(() => { if (!tk) return; if (!ativo()) { pausado = true; return; } if (conversa) carregarMsgs(); }, 3000);
   setInterval(() => { if (!tk || !ativo()) return; carregarUsuarios(); }, 6000);
-  setInterval(() => { if (!tk || !ativo()) return; carregarResumo(); }, 10000);
+  setInterval(() => { if (!tk || !ativo()) return; carregarResumo(); carregarPedidosRec(); }, 10000);
 
   if (tk) { $('loginOverlay').classList.remove('on'); iniciar(); }
 })();
