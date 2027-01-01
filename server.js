@@ -392,6 +392,45 @@ app.post('/api/admin/app/remover', auth, (req, res) => {
   res.json({ ok: true });
 });
 
+// ---------- PEDIDOS ENVIADOS PARA A LOJA (formulário do site) ----------
+const pedidosLoja = [];
+let proxPedidoLoja = 1;
+
+app.post('/api/pedido', (req, res) => {
+  const o = req.headers.origin;
+  if (o && !ORIGENS.includes(o)) return res.sendStatus(403);
+  if (!limitar('ped:' + req.ip, 10, 10 * 60000)) return res.status(429).json({ erro: 'Muitos pedidos seguidos. Aguarde alguns minutos.' });
+  const b = req.body || {};
+  const p = {
+    id: proxPedidoLoja++, t: new Date().toISOString(), visto: false,
+    usuario: txt(b.usuario, 30), nome: txt(b.nome, 80), endereco: txt(b.endereco, 200), pagamento: txt(b.pagamento, 40),
+    whatsapp: txt(b.whatsapp, 25).replace(/[^\d()+\-\s]/g, ''), produto: txt(b.produto, 400),
+    valor: Math.max(0, Math.min(1000000, Number(b.valor) || 0))
+  };
+  if (p.nome.length < 3 || p.endereco.length < 5 || !p.pagamento || p.whatsapp.replace(/\D/g, '').length < 10 || !p.produto)
+    return res.status(400).json({ erro: 'Preencha todos os campos do pedido.' });
+  pedidosLoja.unshift(p);
+  if (pedidosLoja.length > 300) pedidosLoja.length = 300;
+  const resumoProduto = p.produto.split('\n')[0];
+  addEvento(`${p.nome} enviou um pedido para a loja: ${resumoProduto} (R$ ${p.valor.toFixed(2).replace('.', ',')})`);
+  notificarAdminDireto({ titulo: 'Novo pedido!', corpo: `${p.nome} — ${resumoProduto} — R$ ${p.valor.toFixed(2).replace('.', ',')}`, tag: 'pedido-' + p.id });
+  res.json({ ok: true, id: p.id });
+});
+
+app.post('/api/admin/pedidos', auth, (req, res) => {
+  res.json({ pedidos: pedidosLoja.slice(0, 200), novos: pedidosLoja.filter((p) => !p.visto).length });
+});
+app.post('/api/admin/pedidos/ver', auth, (req, res) => {
+  const p = pedidosLoja.find((x) => x.id === Number((req.body || {}).id));
+  if (p) p.visto = true;
+  res.json({ ok: true });
+});
+app.post('/api/admin/pedidos/remover', auth, (req, res) => {
+  const i = pedidosLoja.findIndex((x) => x.id === Number((req.body || {}).id));
+  if (i >= 0) pedidosLoja.splice(i, 1);
+  res.json({ ok: true });
+});
+
 // ---------- inscrição das notificações ----------
 app.post('/api/push/admin', auth, (req, res) => {
   const sub = (req.body || {}).subscription;
